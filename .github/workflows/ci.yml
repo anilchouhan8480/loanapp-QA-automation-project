@@ -1,0 +1,192 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  PYTHONUTF8: "1"
+  TEST_ENV: ci
+
+jobs:
+  lint-and-unit:
+    name: Lint + framework unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Ruff (lint + format)
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit tests of the framework itself
+        run: pytest tests/unit
+
+  api:
+    name: API, DB, SOAP, security, contract, BDD (PostgreSQL)
+    needs: lint-and-unit
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: loanpath
+          POSTGRES_PASSWORD: loanpath
+          POSTGRES_DB: loanpath
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U loanpath"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # The test run starts LoanPath against this database and uses it (read-only) for the DB checks.
+      LOANPATH_TEST_DB_URL: postgresql+psycopg://loanpath:loanpath@localhost:5432/loanpath
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Parallel tests
+        run: pytest -m "not ui and not serial" -n auto --junitxml=reports/junit-api.xml
+      - name: Serial tests (global KPIs and exports)
+        if: success() || failure()
+        run: pytest -m "serial and not ui" --junitxml=reports/junit-api-serial.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: allure-results-api
+          path: reports/allure-results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: traceability-api
+          path: reports/traceability.md
+
+  ui:
+    name: UI (${{ matrix.browser }})
+    needs: lint-and-unit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Parallel browser tests
+        run: >-
+          pytest -m "ui and not serial" -n 4 --browser ${{ matrix.browser }}
+          --tracing retain-on-failure --screenshot only-on-failure --output reports/playwright
+      - name: Serial browser tests
+        if: success() || failure()
+        run: >-
+          pytest -m "ui and serial" --browser ${{ matrix.browser }}
+          --tracing retain-on-failure --screenshot only-on-failure --output reports/playwright
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: allure-results-ui-${{ matrix.browser }}
+          path: reports/allure-results
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces-${{ matrix.browser }}
+          path: reports/playwright
+          if-no-files-found: ignore
+
+  extras:
+    name: Robot Framework, Postman/Newman, Locust
+    needs: lint-and-unit
+    runs-on: ubuntu-latest
+    env:
+      LOANPATH_BASE_URL: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Start LoanPath
+        run: |
+          mkdir -p reports
+          LOANPATH_PASSWORD_ITERATIONS=20000 nohup python -m loanpath --port 8000 --log-level warning > reports/app.log 2>&1 &
+          python scripts/wait_for_app.py "$LOANPATH_BASE_URL"
+      - name: Robot Framework (keyword-driven)
+        run: robot --pythonpath . --outputdir reports/robot robot/
+      - name: Postman collection (Newman)
+        if: success() || failure()
+        run: >-
+          npx --yes newman@6.2.3 run postman/LoanPath.postman_collection.json
+          -e postman/local.postman_environment.json --env-var "base_url=$LOANPATH_BASE_URL"
+          --reporters cli,junit --reporter-junit-export reports/newman.xml
+      - name: Load test with pass/fail thresholds (Locust)
+        if: success() || failure()
+        run: >-
+          locust -f perf/locustfile.py --host "$LOANPATH_BASE_URL" --headless -u 20 -r 5 -t 45s
+          --html reports/locust.html --csv reports/locust --only-summary
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: extras-reports
+          path: reports/
+
+  allure-report:
+    name: Publish Allure report to GitHub Pages
+    needs: [api, ui]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: allure-results-*
+          merge-multiple: true
+          path: allure-results
+      - name: Keep the trend history from the previous report
+        uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+      - run: if [ -d gh-pages/history ]; then cp -r gh-pages/history allure-results/history; fi
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npx --yes allure-commandline@2.46.2 generate allure-results --clean -o allure-report
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./allure-report

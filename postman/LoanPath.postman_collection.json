@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "LoanPath API",
+    "_postman_id": "8d0f6c55-5f7c-4f0e-9f53-loanpath-qa01",
+    "description": "Smoke and contract checks for the LoanPath REST API. Run in Postman, or headless with Newman:\n\nnpx newman run postman/LoanPath.postman_collection.json -e postman/local.postman_environment.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "customer_email", "value": ""},
+    {"key": "customer_password", "value": "Postman@12345"},
+    {"key": "token", "value": ""},
+    {"key": "officer_token", "value": ""},
+    {"key": "loan_id", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {"method": "GET", "url": "{{base_url}}/health"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "const body = pm.response.json();",
+        "pm.test('app reports ok', () => pm.expect(body.status).to.eql('ok'));",
+        "pm.test('server date is ISO yyyy-mm-dd', () => pm.expect(body.server_date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/));"
+      ]}}]
+    },
+    {
+      "name": "List loan products",
+      "request": {"method": "GET", "url": "{{base_url}}/api/products"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "const personal = pm.response.json().find(p => p.code === 'PERSONAL');",
+        "pm.test('three products', () => pm.expect(pm.response.json()).to.have.lengthOf(3));",
+        "pm.test('personal loan limits', () => {",
+        "  pm.expect([personal.min_amount, personal.max_amount]).to.eql([10000, 500000]);",
+        "  pm.expect([personal.min_tenure_months, personal.max_tenure_months]).to.eql([6, 60]);",
+        "  pm.expect(personal.annual_rate).to.eql(13.5);",
+        "});"
+      ]}}]
+    },
+    {
+      "name": "EMI quote",
+      "request": {"method": "GET", "url": "{{base_url}}/api/emi?product=PERSONAL&amount=250000&tenure_months=24"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "const quote = pm.response.json();",
+        "pm.test('amounts are JSON numbers, not strings', () => {",
+        "  ['amount', 'emi', 'total_interest', 'total_payable'].forEach(k => pm.expect(quote[k]).to.be.a('number'));",
+        "});",
+        "pm.test('EMI matches the reference table', () => pm.expect(quote.emi).to.eql(11944.25));",
+        "pm.test('total payable matches the schedule', () => pm.expect(quote.total_payable).to.eql(286662.08));",
+        "pm.test('responds within 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+      ]}}]
+    },
+    {
+      "name": "EMI quote outside product limits",
+      "request": {"method": "GET", "url": "{{base_url}}/api/emi?product=PERSONAL&amount=250000&tenure_months=61"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 422', () => pm.response.to.have.status(422));",
+        "const error = pm.response.json().error;",
+        "pm.test('standard error shape', () => pm.expect(error.code).to.eql('VALIDATION_ERROR'));",
+        "pm.test('points at the tenure field', () => pm.expect(error.fields.map(f => f.field)).to.include('tenure_months'));"
+      ]}}]
+    },
+    {
+      "name": "Register a customer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/auth/register",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\",\n  \"full_name\": \"Postman Tester\",\n  \"date_of_birth\": \"1992-06-15\",\n  \"phone\": \"9876501234\"\n}"}
+      },
+      "event": [
+        {"listen": "prerequest", "script": {"type": "text/javascript", "exec": [
+          "pm.collectionVariables.set('customer_email', `postman.${Date.now()}.${Math.floor(Math.random() * 1e6)}@example.com`);"
+        ]}},
+        {"listen": "test", "script": {"type": "text/javascript", "exec": [
+          "pm.test('status 201', () => pm.response.to.have.status(201));",
+          "const user = pm.response.json();",
+          "pm.test('is a customer', () => pm.expect(user.role).to.eql('CUSTOMER'));",
+          "pm.test('never returns the password', () => pm.expect(user).to.not.have.any.keys('password', 'password_hash'));"
+        ]}}
+      ]
+    },
+    {
+      "name": "Register the same email again",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/auth/register",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\",\n  \"full_name\": \"Postman Tester\",\n  \"date_of_birth\": \"1992-06-15\"\n}"}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 409', () => pm.response.to.have.status(409));",
+        "pm.test('EMAIL_TAKEN', () => pm.expect(pm.response.json().error.code).to.eql('EMAIL_TAKEN'));"
+      ]}}]
+    },
+    {
+      "name": "Sign in as the customer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/auth/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\"\n}"}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "const body = pm.response.json();",
+        "pm.test('bearer token', () => pm.expect(body.token_type).to.eql('bearer'));",
+        "pm.collectionVariables.set('token', body.access_token);"
+      ]}}]
+    },
+    {
+      "name": "Create a draft application",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{base_url}}/api/loans",
+        "body": {"mode": "raw", "raw": "{\n  \"product\": \"PERSONAL\",\n  \"amount\": 200000,\n  \"tenure_months\": 24,\n  \"monthly_income\": 80000,\n  \"employment_type\": \"SALARIED\",\n  \"pan\": \"abcpe0480k\"\n}"}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 201', () => pm.response.to.have.status(201));",
+        "const loan = pm.response.json();",
+        "pm.test('starts as a draft', () => pm.expect(loan.status).to.eql('DRAFT'));",
+        "pm.test('reference format LP-YYYY-NNNNNN', () => pm.expect(loan.reference).to.match(/^LP-\\d{4}-\\d{6}$/));",
+        "pm.test('PAN normalised to upper case', () => pm.expect(loan.pan).to.eql('ABCPE0480K'));",
+        "pm.test('EMI is correct to the paisa', () => pm.expect(loan.emi).to.eql(9555.40));",
+        "pm.collectionVariables.set('loan_id', loan.id);"
+      ]}}]
+    },
+    {
+      "name": "Submit without a PAN card",
+      "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/loans/{{loan_id}}/submit"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 422', () => pm.response.to.have.status(422));",
+        "pm.test('MISSING_DOCUMENT', () => pm.expect(pm.response.json().error.code).to.eql('MISSING_DOCUMENT'));"
+      ]}}]
+    },
+    {
+      "name": "Upload the PAN card",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{base_url}}/api/loans/{{loan_id}}/documents",
+        "body": {"mode": "formdata", "formdata": [
+          {"key": "doc_type", "value": "PAN_CARD", "type": "text"},
+          {"key": "file", "type": "file", "src": "postman/pan-card.pdf"}
+        ]}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 201', () => pm.response.to.have.status(201));",
+        "const doc = pm.response.json();",
+        "pm.test('detected as PDF from its content', () => pm.expect(doc.content_type).to.eql('application/pdf'));",
+        "pm.test('has a SHA-256 checksum', () => pm.expect(doc.sha256).to.match(/^[0-9a-f]{64}$/));"
+      ]}}]
+    },
+    {
+      "name": "Submit the application",
+      "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/loans/{{loan_id}}/submit"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('202 Accepted: the credit check runs in the background', () => pm.response.to.have.status(202));",
+        "pm.test('status SUBMITTED', () => pm.expect(pm.response.json().status).to.eql('SUBMITTED'));"
+      ]}}]
+    },
+    {
+      "name": "No token, no data",
+      "request": {"method": "GET", "url": "{{base_url}}/api/loans"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 401', () => pm.response.to.have.status(401));",
+        "pm.test('asks for a bearer token', () => pm.response.to.have.header('WWW-Authenticate', 'Bearer'));"
+      ]}}]
+    },
+    {
+      "name": "Customer cannot open the manager dashboard",
+      "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/dashboard"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 403', () => pm.response.to.have.status(403));"
+      ]}}]
+    },
+    {
+      "name": "Sign in as the loan officer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/auth/login",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"{{officer_email}}\",\n  \"password\": \"{{officer_password}}\"\n}"}
+      },
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.test('role OFFICER', () => pm.expect(pm.response.json().user.role).to.eql('OFFICER'));",
+        "pm.collectionVariables.set('officer_token', pm.response.json().access_token);"
+      ]}}]
+    },
+    {
+      "name": "Officer cannot give final approval",
+      "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{officer_token}}"}], "url": "{{base_url}}/api/loans/{{loan_id}}/approve"},
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test('status 403 (maker-checker)', () => pm.response.to.have.status(403));"
+      ]}}]
+    }
+  ]
+}

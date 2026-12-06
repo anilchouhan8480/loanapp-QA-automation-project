@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Apply for a loan{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Apply for a loan</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <form method="post" action="/loans/new" class="card card-body" data-emi-preview novalidate>
+      {% if errors %}<div class="alert alert-danger" role="alert" data-testid="form-error">{{ errors.get("form") or "Please fix the highlighted fields." }}</div>{% endif %}
+      {{ ui.select("product", "Loan product", product_options, errors, form.product) }}
+      <div class="row">
+        <div class="col-sm-7">{{ ui.input("amount", "Loan amount (₹)", errors, form.amount, type="number", attrs='inputmode="numeric" min="1" step="1" required') }}</div>
+        <div class="col-sm-5">{{ ui.input("tenure_months", "Tenure (months)", errors, form.tenure_months, type="number", attrs='inputmode="numeric" min="1" step="1" required') }}</div>
+      </div>
+      <p class="mb-3">Estimated EMI: <output class="fw-semibold" data-testid="emi-preview" aria-live="polite">&mdash;</output></p>
+      <div class="mb-3">
+        {% if income_label_missing %}
+        <div class="form-label">Monthly income (₹)</div>
+        {% else %}
+        <label class="form-label" for="monthly_income">Monthly income (₹)</label>
+        {% endif %}
+        <input class="form-control{% if errors.get('monthly_income') %} is-invalid{% endif %}" type="number" id="monthly_income" name="monthly_income"
+               value="{{ form.monthly_income or '' }}" inputmode="numeric" min="0" step="1" required
+               aria-describedby="monthly_income-help{% if errors.get('monthly_income') %} monthly_income-error{% endif %}"
+               {%- if errors.get('monthly_income') %} aria-invalid="true"{% endif %}>
+        <div class="form-text" id="monthly_income-help">Your take-home pay each month.</div>
+        {% if errors.get('monthly_income') %}<div class="invalid-feedback" id="monthly_income-error" data-testid="error-monthly_income">{{ errors.monthly_income }}</div>{% endif %}
+      </div>
+      {{ ui.select("employment_type", "Employment type", employment_options, errors, form.employment_type) }}
+      {{ ui.input("pan", "PAN", errors, form.pan, help="10 characters, for example ABCPE1234F.", attrs='autocomplete="off" maxlength="10" required') }}
+      <button class="btn btn-primary" type="submit">Save draft</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <section class="card card-body" aria-labelledby="rules-heading">
+      <h2 class="h5" id="rules-heading">Before you apply</h2>
+      <ul class="mb-0">
+        <li>You must be 21 to 60 years old.</li>
+        <li>Minimum monthly income: {{ (min_income.SALARIED * 100)|inr }} if salaried, {{ (min_income.SELF_EMPLOYED * 100)|inr }} if self-employed.</li>
+        <li>The EMI can't be more than half of your monthly income.</li>
+        <li>Upload your PAN card before you submit. We run a credit check right after.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

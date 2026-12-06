@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loanpath.example/schemas/loanpath.schema.json",
+  "title": "LoanPath API response contracts, as this test suite (the consumer) relies on them",
+  "$defs": {
+    "money": {"type": "number", "minimum": 0},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "optional_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "product_code": {"enum": ["PERSONAL", "VEHICLE", "EDUCATION"]},
+    "loan_status": {"enum": ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "PENDING_APPROVAL", "APPROVED", "REJECTED", "CANCELLED"]},
+
+    "error": {
+      "type": "object",
+      "required": ["error"],
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"type": "string", "pattern": "^[A-Z_]+$"},
+            "message": {"type": "string", "minLength": 1},
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["field", "message"],
+                "additionalProperties": false,
+                "properties": {"field": {"type": "string"}, "message": {"type": "string", "minLength": 1}}
+              }
+            },
+            "reasons": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z_]+$"}}
+          }
+        }
+      }
+    },
+
+    "user": {
+      "type": "object",
+      "required": ["id", "email", "full_name", "role", "date_of_birth", "phone"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "email": {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$"},
+        "full_name": {"type": "string", "minLength": 2},
+        "role": {"enum": ["CUSTOMER", "OFFICER", "MANAGER"]},
+        "date_of_birth": {"type": ["string", "null"], "format": "date"},
+        "phone": {"type": ["string", "null"], "pattern": "^[6-9][0-9]{9}$"}
+      }
+    },
+
+    "token": {
+      "type": "object",
+      "required": ["access_token", "token_type", "expires_in", "user"],
+      "properties": {
+        "access_token": {"type": "string", "minLength": 20},
+        "token_type": {"const": "bearer"},
+        "expires_in": {"type": "integer", "minimum": 1},
+        "user": {"$ref": "#/$defs/user"}
+      }
+    },
+
+    "products": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "min_amount", "max_amount", "min_tenure_months", "max_tenure_months", "annual_rate"],
+        "properties": {
+          "code": {"$ref": "#/$defs/product_code"},
+          "name": {"type": "string"},
+          "min_amount": {"type": "integer", "minimum": 1},
+          "max_amount": {"type": "integer", "minimum": 1},
+          "min_tenure_months": {"type": "integer", "minimum": 1},
+          "max_tenure_months": {"type": "integer", "minimum": 1},
+          "annual_rate": {"type": "number", "exclusiveMinimum": 0, "maximum": 100}
+        }
+      }
+    },
+
+    "emi": {
+      "type": "object",
+      "required": ["product", "amount", "tenure_months", "annual_rate", "emi", "total_interest", "total_payable"],
+      "properties": {
+        "product": {"$ref": "#/$defs/product_code"},
+        "amount": {"$ref": "#/$defs/money"},
+        "tenure_months": {"type": "integer", "minimum": 1},
+        "annual_rate": {"type": "number", "exclusiveMinimum": 0},
+        "emi": {"type": "number", "exclusiveMinimum": 0},
+        "total_interest": {"$ref": "#/$defs/money"},
+        "total_payable": {"$ref": "#/$defs/money"}
+      }
+    },
+
+    "document": {
+      "type": "object",
+      "required": ["id", "doc_type", "filename", "content_type", "size_bytes", "sha256", "uploaded_at"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "doc_type": {"enum": ["PAN_CARD", "INCOME_PROOF", "ADDRESS_PROOF"]},
+        "filename": {"type": "string", "minLength": 1, "maxLength": 100},
+        "content_type": {"enum": ["application/pdf", "image/png", "image/jpeg"]},
+        "size_bytes": {"type": "integer", "minimum": 1, "maximum": 2097152},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "uploaded_at": {"$ref": "#/$defs/timestamp"}
+      }
+    },
+
+    "loan": {
+      "type": "object",
+      "required": ["id", "reference", "customer_id", "customer_name", "product", "amount", "tenure_months",
+                   "annual_rate", "emi", "monthly_income", "employment_type", "pan", "status", "credit_score",
+                   "credit_band", "decision_reasons", "decision_remarks", "recommended_by", "decided_by",
+                   "created_at", "updated_at", "submitted_at", "decided_at", "documents", "allowed_actions"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "reference": {"type": "string", "pattern": "^LP-[0-9]{4}-[0-9]{6,}$"},
+        "customer_id": {"type": "integer", "minimum": 1},
+        "customer_name": {"type": "string"},
+        "product": {"$ref": "#/$defs/product_code"},
+        "amount": {"$ref": "#/$defs/money"},
+        "tenure_months": {"type": "integer", "minimum": 1},
+        "annual_rate": {"type": "number", "exclusiveMinimum": 0},
+        "emi": {"type": "number", "exclusiveMinimum": 0},
+        "monthly_income": {"$ref": "#/$defs/money"},
+        "employment_type": {"enum": ["SALARIED", "SELF_EMPLOYED"]},
+        "pan": {"type": "string", "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]$"},
+        "status": {"$ref": "#/$defs/loan_status"},
+        "credit_score": {"type": ["integer", "null"], "minimum": 300, "maximum": 900},
+        "credit_band": {"enum": ["EXCELLENT", "GOOD", "FAIR", "POOR", null]},
+        "decision_reasons": {"type": "array", "items": {"enum": ["LOW_CREDIT_SCORE", "MANUAL_REVIEW"]}},
+        "decision_remarks": {"type": ["string", "null"]},
+        "recommended_by": {"type": ["string", "null"]},
+        "decided_by": {"type": ["string", "null"]},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "updated_at": {"$ref": "#/$defs/timestamp"},
+        "submitted_at": {"$ref": "#/$defs/optional_timestamp"},
+        "decided_at": {"$ref": "#/$defs/optional_timestamp"},
+        "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+        "allowed_actions": {"type": "array", "uniqueItems": true,
+                            "items": {"enum": ["submit", "cancel", "recommend", "reject", "approve"]}}
+      }
+    },
+
+    "loan_page": {
+      "type": "object",
+      "required": ["items", "total", "page", "page_size"],
+      "properties": {
+        "items": {"type": "array", "items": {"$ref": "#/$defs/loan"}},
+        "total": {"type": "integer", "minimum": 0},
+        "page": {"type": "integer", "minimum": 1},
+        "page_size": {"type": "integer", "minimum": 1, "maximum": 100}
+      }
+    },
+
+    "status": {
+      "type": "object",
+      "required": ["id", "reference", "status", "updated_at"],
+      "properties": {
+        "id": {"type": "integer"},
+        "reference": {"type": "string"},
+        "status": {"$ref": "#/$defs/loan_status"},
+        "updated_at": {"$ref": "#/$defs/timestamp"}
+      }
+    },
+
+    "schedule": {
+      "type": "object",
+      "required": ["loan_id", "reference", "emi", "total_payment", "total_interest", "installments"],
+      "properties": {
+        "loan_id": {"type": "integer"},
+        "reference": {"type": "string"},
+        "emi": {"type": "number", "exclusiveMinimum": 0},
+        "total_payment": {"$ref": "#/$defs/money"},
+        "total_interest": {"$ref": "#/$defs/money"},
+        "installments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["number", "due_date", "payment", "principal", "interest", "balance"],
+            "properties": {
+              "number": {"type": "integer", "minimum": 1},
+              "due_date": {"type": "string", "format": "date"},
+              "payment": {"$ref": "#/$defs/money"},
+              "principal": {"$ref": "#/$defs/money"},
+              "interest": {"$ref": "#/$defs/money"},
+              "balance": {"$ref": "#/$defs/money"}
+            }
+          }
+        }
+      }
+    },
+
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action", "from_status", "to_status", "remarks", "actor_name", "actor_role", "created_at"],
+        "properties": {
+          "id": {"type": "integer"},
+          "action": {"enum": ["CREATED", "UPDATED", "DOCUMENT_UPLOADED", "SUBMITTED", "CREDIT_CHECKED",
+                              "RECOMMENDED", "REJECTED", "APPROVED", "CANCELLED"]},
+          "from_status": {"anyOf": [{"$ref": "#/$defs/loan_status"}, {"type": "null"}]},
+          "to_status": {"anyOf": [{"$ref": "#/$defs/loan_status"}, {"type": "null"}]},
+          "remarks": {"type": ["string", "null"]},
+          "actor_name": {"type": "string", "minLength": 1},
+          "actor_role": {"enum": ["CUSTOMER", "OFFICER", "MANAGER", "SYSTEM"]},
+          "created_at": {"$ref": "#/$defs/timestamp"}
+        }
+      }
+    },
+
+    "notifications": {
+      "type": "object",
+      "required": ["unread", "items"],
+      "properties": {
+        "unread": {"type": "integer", "minimum": 0},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "message", "loan_id", "is_read", "created_at"],
+            "properties": {
+              "id": {"type": "integer"},
+              "message": {"type": "string", "minLength": 1},
+              "loan_id": {"type": ["integer", "null"]},
+              "is_read": {"type": "boolean"},
+              "created_at": {"$ref": "#/$defs/timestamp"}
+            }
+          }
+        }
+      }
+    },
+
+    "dashboard": {
+      "type": "object",
+      "required": ["product", "applications", "approved", "rejected", "pending_approval", "under_review",
+                   "approval_rate", "approved_amount", "average_approved_amount", "by_product"],
+      "properties": {
+        "product": {"anyOf": [{"$ref": "#/$defs/product_code"}, {"type": "null"}]},
+        "applications": {"type": "integer", "minimum": 0},
+        "approved": {"type": "integer", "minimum": 0},
+        "rejected": {"type": "integer", "minimum": 0},
+        "pending_approval": {"type": "integer", "minimum": 0},
+        "under_review": {"type": "integer", "minimum": 0},
+        "approval_rate": {"type": "number", "minimum": 0, "maximum": 100},
+        "approved_amount": {"$ref": "#/$defs/money"},
+        "average_approved_amount": {"$ref": "#/$defs/money"},
+        "by_product": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["product", "applications", "approved", "rejected", "approved_amount"],
+            "properties": {
+              "product": {"$ref": "#/$defs/product_code"},
+              "applications": {"type": "integer", "minimum": 0},
+              "approved": {"type": "integer", "minimum": 0},
+              "rejected": {"type": "integer", "minimum": 0},
+              "approved_amount": {"$ref": "#/$defs/money"}
+            }
+          }
+        }
+      }
+    },
+
+    "health": {
+      "type": "object",
+      "required": ["status", "version", "server_date"],
+      "properties": {
+        "status": {"const": "ok"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "server_date": {"type": "string", "format": "date"}
+      }
+    }
+  }
+}

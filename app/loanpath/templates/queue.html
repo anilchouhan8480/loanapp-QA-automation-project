@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ heading }}</h1>
+<form method="get" action="/queue" class="row g-2 align-items-end mb-3" role="search">
+  <div class="col-sm-6 col-md-4">
+    <label class="form-label" for="q">Search by reference</label>
+    <input class="form-control" type="search" id="q" name="q" value="{{ q }}" maxlength="30">
+  </div>
+  <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Search</button></div>
+</form>
+{% if loans %}
+<div class="table-responsive">
+  <table class="table align-middle" data-testid="queue-table">
+    <caption class="visually-hidden">{{ heading }}, oldest first</caption>
+    <thead>
+      <tr>
+        <th scope="col">Reference</th><th scope="col">Applicant</th><th scope="col">Product</th>
+        <th scope="col" class="text-end">Amount</th><th scope="col" class="text-end">EMI to income</th>
+        <th scope="col">Credit score</th><th scope="col">Submitted</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for loan in loans %}
+      <tr data-testid="queue-row" data-reference="{{ loan.reference }}">
+        <td><a href="/loans/{{ loan.id }}">{{ loan.reference }}</a></td>
+        <td>{{ loan.customer.full_name }}</td>
+        <td>{{ products[loan.product].name }}</td>
+        <td class="text-end">{{ loan.amount_paise|inr }}</td>
+        <td class="text-end">{% if loan.monthly_income_paise %}{{ "%.1f"|format(loan.emi_paise * 100 / loan.monthly_income_paise) }}%{% else %}n/a{% endif %}</td>
+        <td>{{ loan.credit_score or "pending" }}</td>
+        <td>{{ loan.submitted_at|datetime }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="small text-body-secondary" data-testid="queue-count">{{ plural(loans|length, "application") }}</p>
+{% else %}
+<div class="card card-body" data-testid="queue-empty">
+  {% if q %}No applications match "{{ q }}".{% else %}Nothing to review right now.{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}EMI calculator{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">EMI calculator</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <form method="get" action="/emi-calculator" class="card card-body" novalidate>
+      {{ ui.select("product", "Loan product", product_options, errors, form.product) }}
+      {{ ui.input("amount", "Loan amount (₹)", errors, form.amount, type="number", attrs='inputmode="numeric" min="1" step="1"') }}
+      {{ ui.input("tenure_months", "Tenure (months)", errors, form.tenure_months, type="number", attrs='inputmode="numeric" min="1" step="1"') }}
+      <button class="btn btn-primary" type="submit">Calculate EMI</button>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    {% if result %}
+    <section class="card card-body mb-4" aria-labelledby="result-heading" data-testid="emi-result-card">
+      <h2 class="h5" id="result-heading">Your estimate</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-5">Monthly EMI</dt>
+        <dd class="col-sm-7 fs-4 fw-semibold" data-testid="emi-result">{{ result.emi|inr }}</dd>
+        <dt class="col-sm-5">Interest rate</dt>
+        <dd class="col-sm-7" data-testid="emi-rate">{{ result.rate }}% per year</dd>
+        <dt class="col-sm-5">Total interest</dt>
+        <dd class="col-sm-7" data-testid="emi-total-interest">{{ result.total_interest|inr }}</dd>
+        <dt class="col-sm-5">Total payable</dt>
+        <dd class="col-sm-7 mb-0" data-testid="emi-total-payable">{{ result.total_payable|inr }}</dd>
+      </dl>
+    </section>
+    {% endif %}
+    <section aria-labelledby="products-heading">
+      <h2 class="h5" id="products-heading">Products and limits</h2>
+      <div class="table-responsive">
+        <table class="table table-sm" data-testid="product-limits">
+          <thead><tr><th scope="col">Product</th><th scope="col">Amount</th><th scope="col">Tenure</th><th scope="col">Rate</th></tr></thead>
+          <tbody>
+          {% for product in products.values() %}
+          <tr>
+            <th scope="row">{{ product.name }}</th>
+            <td>{{ (product.min_amount * 100)|inr }} to {{ (product.max_amount * 100)|inr }}</td>
+            <td>{{ product.min_tenure }} to {{ product.max_tenure }} months</td>
+            <td>{{ "%.2f"|format(product.rate_bps / 100) }}%</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

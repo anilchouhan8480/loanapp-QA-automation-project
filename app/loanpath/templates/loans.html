@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}My loans{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">My loan applications</h1>
+  <a class="btn btn-primary" href="/loans/new">Apply for a loan</a>
+</div>
+{% if loans %}
+<div class="table-responsive">
+  <table class="table align-middle" data-testid="loans-table">
+    <caption class="visually-hidden">Your loan applications</caption>
+    <thead>
+      <tr>
+        <th scope="col">Reference</th><th scope="col">Product</th><th scope="col" class="text-end">Amount</th>
+        <th scope="col">Tenure</th><th scope="col" class="text-end">EMI</th><th scope="col">Status</th><th scope="col">Created</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for loan in loans %}
+      <tr data-testid="loan-row" data-reference="{{ loan.reference }}">
+        <td><a href="/loans/{{ loan.id }}">{{ loan.reference }}</a></td>
+        <td>{{ products[loan.product].name }}</td>
+        <td class="text-end">{{ loan.amount_paise|inr }}</td>
+        <td>{{ loan.tenure_months }} months</td>
+        <td class="text-end">{{ loan.emi_paise|inr }}</td>
+        <td>{{ ui.small_badge(loan.status) }}</td>
+        <td>{{ loan.created_at|date }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card card-body text-center" data-testid="no-loans">
+  <p class="mb-2">You have no loan applications yet.</p>
+  <p class="mb-0"><a href="/loans/new">Start your first application</a></p>
+</div>
+{% endif %}
+{% endblock %}

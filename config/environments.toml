@@ -1,0 +1,32 @@
+# Settings per environment. Pick one with TEST_ENV=<name> or pytest --env <name>.
+# Environment variables win over this file:
+#   LOANPATH_BASE_URL     test an already-running app instead of starting one
+#   LOANPATH_TEST_DB_URL  database for the app the run starts, and for the read-only DB checks
+#   LOANPATH_OFFICER_PASSWORD / LOANPATH_MANAGER_PASSWORD  staff passwords for shared environments
+
+[defaults]
+officer_email = "officer@loanpath.test"
+officer_password = "Officer@123"     # public demo seed data, not a secret
+manager_email = "manager@loanpath.test"
+manager_password = "Manager@123"
+timeout_seconds = 10
+credit_check_timeout_seconds = 15
+
+[local]
+# Empty base_url: every run starts its own LoanPath on a free port with a fresh SQLite database.
+base_url = ""
+database_url = ""
+
+[ci]
+# CI also starts the app; the workflow points LOANPATH_TEST_DB_URL at a PostgreSQL service.
+base_url = ""
+database_url = ""
+timeout_seconds = 20
+credit_check_timeout_seconds = 30
+
+[staging]
+# Example of a shared environment. DB checks are skipped unless LOANPATH_TEST_DB_URL is set.
+base_url = "https://loanpath-staging.example.com"
+database_url = ""
+timeout_seconds = 20
+credit_check_timeout_seconds = 30

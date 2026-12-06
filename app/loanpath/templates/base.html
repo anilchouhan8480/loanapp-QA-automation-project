@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LoanPath{% endblock %} | LoanPath</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+<header>
+  <nav class="navbar navbar-expand-md lp-navbar" data-bs-theme="dark" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="/">LoanPath</a>
+      <button class="navbar-toggler" type="button" data-toggle-nav aria-controls="main-nav" aria-expanded="false"
+              aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav me-auto">
+          {% if user and user.role == "CUSTOMER" %}
+          <li class="nav-item"><a class="nav-link" href="/loans"{% if active == "loans" %} aria-current="page"{% endif %}>My loans</a></li>
+          <li class="nav-item"><a class="nav-link" href="/loans/new"{% if active == "apply" %} aria-current="page"{% endif %}>Apply for a loan</a></li>
+          {% elif user %}
+          <li class="nav-item"><a class="nav-link" href="/queue"{% if active == "queue" %} aria-current="page"{% endif %}>Review queue</a></li>
+          {% if user.role == "MANAGER" %}
+          <li class="nav-item"><a class="nav-link" href="/dashboard"{% if active == "dashboard" %} aria-current="page"{% endif %}>Dashboard</a></li>
+          {% endif %}
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="/emi-calculator"{% if active == "emi" %} aria-current="page"{% endif %}>EMI calculator</a></li>
+        </ul>
+        <ul class="navbar-nav align-items-md-center gap-md-2">
+          {% if user %}
+          {% if user.role == "CUSTOMER" %}
+          <li class="nav-item">
+            <a class="nav-link" href="/notifications"{% if active == "notifications" %} aria-current="page"{% endif %}>Notifications{% if unread %}
+              <span class="badge rounded-pill text-bg-warning" data-testid="unread-count">{{ unread }}</span><span class="visually-hidden"> unread</span>{% endif %}</a>
+          </li>
+          {% endif %}
+          <li class="nav-item"><span class="navbar-text" data-testid="user-name">{{ user.full_name }} ({{ role_label(user.role) }})</span></li>
+          <li class="nav-item">
+            <form method="post" action="/logout"><button class="btn btn-sm btn-outline-light" type="submit">Sign out</button></form>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="/login">Sign in</a></li>
+          <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main" class="container py-4 flex-grow-1">
+  {% if flash %}
+  <div class="alert alert-{{ flash.level }}" role="{{ 'alert' if flash.level == 'danger' else 'status' }}" data-testid="flash">{{ flash.message }}</div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="border-top py-3 small lp-footer">
+  <div class="container">LoanPath {{ version }}: a demo lending app built to be tested. No real money or personal data.</div>
+</footer>
+</body>
+</html>

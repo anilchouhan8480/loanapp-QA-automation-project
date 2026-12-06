@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "loanpath"
+version = "1.0.0"
+description = "LoanPath: a small lending web app used as the system under test for LoanPath QA"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "sqlalchemy>=2.0",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "pyjwt>=2.8",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+
+[project.scripts]
+loanpath = "loanpath.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["loanpath"]

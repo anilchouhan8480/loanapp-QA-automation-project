@@ -1,0 +1,36 @@
+{% macro status_badge(status, poll_url=None) -%}
+<span class="badge status-badge status-{{ status|lower }}" data-testid="loan-status" data-status="{{ status }}"
+      {%- if poll_url %} data-poll-url="{{ poll_url }}"{% endif %}>{{ status_label(status) }}</span>
+{%- endmacro %}
+
+{% macro small_badge(status) -%}
+<span class="badge status-badge status-{{ status|lower }}" data-status="{{ status }}">{{ status_label(status) }}</span>
+{%- endmacro %}
+
+{% macro input(name, label, errors, value="", type="text", help=None, attrs="") -%}
+<div class="mb-3">
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  <input class="form-control{% if errors.get(name) %} is-invalid{% endif %}" type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value or '' }}"
+    {%- if help or errors.get(name) %} aria-describedby="{% if help %}{{ name }}-help{% endif %}{% if errors.get(name) %} {{ name }}-error{% endif %}"{% endif %}
+    {%- if errors.get(name) %} aria-invalid="true"{% endif %} {{ attrs|safe }}>
+  {% if help %}<div class="form-text" id="{{ name }}-help">{{ help }}</div>{% endif %}
+  {% if errors.get(name) %}<div class="invalid-feedback" id="{{ name }}-error" data-testid="error-{{ name }}">{{ errors[name] }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro select(name, label, options, errors, value="") -%}
+<div class="mb-3">
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  <select class="form-select{% if errors.get(name) %} is-invalid{% endif %}" id="{{ name }}" name="{{ name }}"
+    {%- if errors.get(name) %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+    {% for option_value, option_label in options %}
+    <option value="{{ option_value }}"{% if option_value == value %} selected{% endif %}>{{ option_label }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.get(name) %}<div class="invalid-feedback" id="{{ name }}-error" data-testid="error-{{ name }}">{{ errors[name] }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro remarks(text) -%}
+{%- if unsafe_remarks %}{{ text|safe }}{% else %}{{ text }}{% endif -%}
+{%- endmacro %}

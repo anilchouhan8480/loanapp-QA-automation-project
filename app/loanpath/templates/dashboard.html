@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+  <h1 class="h3 mb-0">Lending dashboard</h1>
+  <form method="get" action="/dashboard" class="d-flex flex-wrap align-items-end gap-2">
+    <div>
+      <label class="form-label" for="product">Product</label>
+      <select class="form-select" id="product" name="product">
+        <option value="">All products</option>
+        {% for value, label in product_options %}
+        <option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-outline-primary" type="submit">Apply filter</button>
+    <a class="btn btn-primary" href="{{ csv_url }}" download>Download CSV</a>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  {% for label, testid, value in [
+    ("Applications", "kpi-applications", kpis.applications),
+    ("Approved", "kpi-approved", kpis.approved),
+    ("Rejected", "kpi-rejected", kpis.rejected),
+    ("Waiting for approval", "kpi-pending", kpis.pending_approval),
+    ("Under review", "kpi-under-review", kpis.under_review),
+    ("Approval rate", "kpi-approval-rate", "%.2f%%"|format(kpis.approval_rate)),
+    ("Approved amount", "kpi-approved-amount", kpis.approved_amount_paise|inr),
+    ("Average approved loan", "kpi-average-amount", kpis.average_approved_amount_paise|inr),
+  ] %}
+  <div class="col-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1">{{ label }}</p>
+        <p class="h4 mb-0" data-testid="{{ testid }}">{{ value }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<section aria-labelledby="by-product-heading">
+  <h2 class="h5" id="by-product-heading">Applications by product</h2>
+  {% for entry in kpis.by_product %}
+  <div class="mb-3" data-testid="product-kpi" data-product="{{ entry.product }}">
+    <div class="d-flex flex-wrap justify-content-between">
+      <span>{{ products[entry.product].name }}</span>
+      <span class="small">{{ plural(entry.applications, "application") }}, {{ entry.approved }} approved, {{ entry.approved_amount_paise|inr }}</span>
+    </div>
+    <progress class="kpi-bar w-100" value="{{ entry.applications }}" max="{{ most }}" aria-label="{{ products[entry.product].name }}: {{ entry.applications }} applications">{{ entry.applications }}</progress>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ loan.reference }}{% endblock %}
+{% block content %}
+{% set staff_actions = actions | reject("in", ["submit", "cancel"]) | list %}
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    {% if is_owner %}<li class="breadcrumb-item"><a href="/loans">My loans</a></li>
+    {% else %}<li class="breadcrumb-item"><a href="/queue">Review queue</a></li>{% endif %}
+    <li class="breadcrumb-item active" aria-current="page">{{ loan.reference }}</li>
+  </ol>
+</nav>
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+  <h1 class="h3 mb-0" data-testid="loan-reference">{{ loan.reference }}</h1>
+  {{ ui.status_badge(loan.status, poll_url) }}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="card mb-4" aria-labelledby="summary-heading">
+      <div class="card-body">
+        <h2 class="h5" id="summary-heading">Application</h2>
+        <dl class="row mb-0">
+          <dt class="col-sm-5">Applicant</dt><dd class="col-sm-7" data-testid="applicant">{{ loan.customer.full_name }}</dd>
+          <dt class="col-sm-5">Product</dt><dd class="col-sm-7" data-testid="product">{{ products[loan.product].name }}</dd>
+          <dt class="col-sm-5">Amount</dt><dd class="col-sm-7" data-testid="amount">{{ loan.amount_paise|inr }}</dd>
+          <dt class="col-sm-5">Tenure</dt><dd class="col-sm-7" data-testid="tenure">{{ loan.tenure_months }} months</dd>
+          <dt class="col-sm-5">Interest rate</dt><dd class="col-sm-7" data-testid="rate">{{ "%.2f"|format(loan.annual_rate_bps / 100) }}% per year</dd>
+          <dt class="col-sm-5">Monthly EMI</dt><dd class="col-sm-7 fw-semibold" data-testid="emi">{{ loan.emi_paise|inr }}</dd>
+          <dt class="col-sm-5">Monthly income</dt><dd class="col-sm-7">{{ loan.monthly_income_paise|inr }} ({{ employment_label }})</dd>
+          <dt class="col-sm-5">PAN</dt><dd class="col-sm-7">{{ loan.pan }}</dd>
+          {% if loan.credit_score %}
+          <dt class="col-sm-5">Credit score</dt><dd class="col-sm-7" data-testid="credit-score">{{ loan.credit_score }} ({{ loan.credit_band|lower }})</dd>
+          {% endif %}
+          {% if loan.decision_reasons %}
+          <dt class="col-sm-5">Decision</dt>
+          <dd class="col-sm-7" data-testid="decision-reasons">{% for reason in loan.decision_reasons.split(",") %}{{ reason_label(reason)|capitalize }}{% if not loop.last %}; {% endif %}{% endfor %}</dd>
+          {% endif %}
+          {% if loan.decision_remarks %}
+          <dt class="col-sm-5">Decision remarks</dt><dd class="col-sm-7" data-testid="decision-remarks">{{ ui.remarks(loan.decision_remarks) }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </section>
+
+    <section class="card mb-4" aria-labelledby="documents-heading">
+      <div class="card-body">
+        <h2 class="h5" id="documents-heading">Documents</h2>
+        {% if loan.documents %}
+        <ul class="list-unstyled mb-3" data-testid="documents">
+          {% for document in loan.documents %}
+          <li class="mb-1" data-testid="document" data-doc-type="{{ document.doc_type }}">
+            <strong>{{ doc_label(document.doc_type) }}:</strong>
+            <a href="/api/loans/{{ loan.id }}/documents/{{ document.id }}">{{ document.filename }}</a>
+            <span class="text-body-secondary small">({{ document.size_bytes|filesize }})</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p data-testid="no-documents">No documents uploaded yet.</p>
+        {% endif %}
+        {% if is_owner and loan.status == "DRAFT" %}
+        <form method="post" action="/loans/{{ loan.id }}/documents" enctype="multipart/form-data" class="row g-2 align-items-end" data-testid="upload-form">
+          <div class="col-sm-4">
+            <label class="form-label" for="doc_type">Document type</label>
+            <select class="form-select" id="doc_type" name="doc_type">
+              {% for value, label in doc_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-5">
+            <label class="form-label" for="file">File</label>
+            <input class="form-control" type="file" id="file" name="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required aria-describedby="file-help">
+          </div>
+          <div class="col-sm-3"><button class="btn btn-outline-primary w-100" type="submit">Upload</button></div>
+          <div class="col-12 form-text" id="file-help">PDF, PNG or JPEG, up to 2 MB.</div>
+        </form>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if rows %}
+    <section class="card mb-4" id="schedule" aria-labelledby="schedule-heading">
+      <div class="card-body">
+        <h2 class="h5" id="schedule-heading">Repayment schedule</h2>
+        <p class="small text-body-secondary" data-testid="schedule-summary">Showing installments {{ first_row }} to {{ last_row }} of {{ total_rows }}. Total repayment {{ total_payment|inr }}.</p>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle" data-testid="schedule-table">
+            <caption class="visually-hidden">Repayment schedule, page {{ page }} of {{ pages }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th><th scope="col">Due date</th><th scope="col" class="text-end">EMI</th>
+                <th scope="col" class="text-end">Principal</th><th scope="col" class="text-end">Interest</th><th scope="col" class="text-end">Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+              <tr data-testid="schedule-row">
+                <td>{{ row.number }}</td><td>{{ row.due_date|date }}</td><td class="text-end">{{ row.payment_paise|inr }}</td>
+                <td class="text-end">{{ row.principal_paise|inr }}</td><td class="text-end">{{ row.interest_paise|inr }}</td>
+                <td class="text-end">{{ row.balance_paise|inr }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% if pages > 1 %}
+        <nav aria-label="Schedule pages">
+          <ul class="pagination pagination-sm flex-wrap mb-0">
+            {% if page > 1 %}<li class="page-item"><a class="page-link" href="?page={{ page - 1 }}#schedule">Previous</a></li>
+            {% else %}<li class="page-item disabled"><span class="page-link">Previous</span></li>{% endif %}
+            {% for number in range(1, pages + 1) %}
+            <li class="page-item{% if number == page %} active{% endif %}"><a class="page-link" href="?page={{ number }}#schedule"{% if number == page %} aria-current="page"{% endif %}>{{ number }}</a></li>
+            {% endfor %}
+            {% if page < pages %}<li class="page-item"><a class="page-link" href="?page={{ page + 1 }}#schedule">Next</a></li>
+            {% else %}<li class="page-item disabled"><span class="page-link">Next</span></li>{% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-5">
+    {% if actions %}
+    <section class="card mb-4" aria-labelledby="actions-heading" data-testid="actions">
+      <div class="card-body">
+        <h2 class="h5" id="actions-heading">Actions</h2>
+        {% if "submit" in actions %}
+        <form method="post" action="/loans/{{ loan.id }}/actions/submit" class="mb-2">
+          <button class="btn btn-primary w-100" type="submit">Submit application</button>
+        </form>
+        {% endif %}
+        {% if "cancel" in actions %}
+        <form method="post" action="/loans/{{ loan.id }}/actions/cancel" data-confirm="Cancel application {{ loan.reference }}? This can't be undone.">
+          <button class="btn btn-outline-danger w-100" type="submit">Cancel application</button>
+        </form>
+        {% endif %}
+        {% if staff_actions %}
+        <form method="post" action="/loans/{{ loan.id }}/actions/{{ staff_actions[0] }}" data-testid="review-form">
+          <label class="form-label" for="remarks">Remarks</label>
+          <textarea class="form-control mb-1" id="remarks" name="remarks" rows="3" maxlength="500" aria-describedby="remarks-help"></textarea>
+          <div class="form-text mb-3" id="remarks-help">Required when rejecting (at least 5 characters).</div>
+          <div class="d-flex flex-wrap gap-2">
+            {% if "recommend" in staff_actions %}
+            <button class="btn btn-primary" type="submit" formaction="/loans/{{ loan.id }}/actions/recommend">Recommend for approval</button>
+            {% endif %}
+            {% if "approve" in staff_actions %}
+            <button class="btn btn-success" type="submit" formaction="/loans/{{ loan.id }}/actions/approve" data-confirm="Approve {{ loan.reference }} for {{ loan.amount_paise|inr }}?">Approve</button>
+            {% endif %}
+            {% if "reject" in staff_actions %}
+            <button class="btn btn-outline-danger" type="submit" formaction="/loans/{{ loan.id }}/actions/reject" data-confirm="Reject {{ loan.reference }}?">Reject</button>
+            {% endif %}
+          </div>
+        </form>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-body">
+        <h2 class="h5" id="history-heading">History</h2>
+        <ol class="list-unstyled timeline mb-0" data-testid="timeline">
+          {% for event in history %}
+          <li data-testid="timeline-event" data-action="{{ event.action }}">
+            <div class="fw-semibold">{{ event_label(event.action) }}</div>
+            <div class="small text-body-secondary">{{ event.created_at|datetime }} by
+              {% if event.actor %}{{ event.actor.full_name }} ({{ role_label(event.actor.role) }}){% else %}LoanPath system{% endif %}</div>
+            {% if event.remarks %}<div class="small" data-testid="event-remarks">{{ ui.remarks(event.remarks) }}</div>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    <h1 class="h3 mb-3">Sign in to LoanPath</h1>
+    {% if error %}<div class="alert alert-danger" role="alert" data-testid="login-error">{{ error }}</div>{% endif %}
+    <form method="post" action="/login" class="card card-body mb-3">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ email }}" autocomplete="username" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Sign in</button>
+    </form>
+    <p>New to LoanPath? <a href="/register">Create an account</a></p>
+    <details class="small">
+      <summary>Demo accounts</summary>
+      <ul class="mt-2 mb-0">
+        <li>Customer: rahul.verma@example.com / Customer@123</li>
+        <li>Loan officer: officer@loanpath.test / Officer@123</li>
+        <li>Branch manager: manager@loanpath.test / Manager@123</li>
+      </ul>
+    </details>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+/* LoanPath theme on top of Bootstrap 5.3. Colours are darker than Bootstrap's defaults so that
+   every text/background pair passes WCAG 2.1 AA contrast (4.5:1), which the axe tests check. */
+:root {
+  --bs-primary: #0a58ca;
+  --bs-primary-rgb: 10, 88, 202;
+  --bs-link-color: #0a58ca;
+  --bs-link-color-rgb: 10, 88, 202;
+  --bs-link-hover-color: #084298;
+  --bs-link-hover-color-rgb: 8, 66, 152;
+  --bs-form-invalid-color: #b02a37;
+  --bs-form-invalid-border-color: #b02a37;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #084298;
+  --bs-btn-hover-border-color: #084298;
+  --bs-btn-active-bg: #052c65;
+  --bs-btn-active-border-color: #052c65;
+  --bs-btn-disabled-bg: #0a58ca;
+  --bs-btn-disabled-border-color: #0a58ca;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #0a58ca;
+  --bs-btn-hover-border-color: #0a58ca;
+  --bs-btn-active-bg: #084298;
+  --bs-btn-active-border-color: #084298;
+}
+
+.btn-success {
+  --bs-btn-bg: #146c43;
+  --bs-btn-border-color: #146c43;
+  --bs-btn-hover-bg: #0f5132;
+  --bs-btn-hover-border-color: #0f5132;
+  --bs-btn-active-bg: #0a3622;
+  --bs-btn-active-border-color: #0a3622;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #b02a37;
+  --bs-btn-border-color: #b02a37;
+  --bs-btn-hover-bg: #b02a37;
+  --bs-btn-hover-border-color: #b02a37;
+  --bs-btn-active-bg: #842029;
+  --bs-btn-active-border-color: #842029;
+}
+
+.page-link { color: #0a58ca; }
+.active > .page-link, .page-link.active { background-color: #0a58ca; border-color: #0a58ca; }
+
+/* Same specificity as Bootstrap's .navbar[data-bs-theme=dark] plus one class, so these colours win. */
+.navbar.lp-navbar[data-bs-theme="dark"] {
+  background-color: #0b3d91;
+  --bs-navbar-color: rgba(255, 255, 255, 0.92);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+}
+.lp-navbar .nav-link[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 0.35em; }
+
+.skip-link { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1000; padding: 0.5rem 1rem; background: #fff; color: #0a58ca; }
+.lp-footer { color: #495057; background-color: #f8f9fa; }
+
+.status-badge { font-size: 0.85rem; font-weight: 600; }
+.status-draft { background-color: #495057; color: #fff; }
+.status-submitted { background-color: #055160; color: #fff; }
+.status-under_review { background-color: #084298; color: #fff; }
+.status-pending_approval { background-color: #ffc107; color: #000; }
+.status-approved { background-color: #146c43; color: #fff; }
+.status-rejected { background-color: #b02a37; color: #fff; }
+.status-cancelled { background-color: #212529; color: #fff; }
+
+.timeline li { border-left: 3px solid #adb5bd; padding: 0 0 0.75rem 0.75rem; }
+.timeline li:last-child { padding-bottom: 0; }
+
+.kpi-bar { height: 0.75rem; accent-color: #0a58ca; }

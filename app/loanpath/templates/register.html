@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">Create your LoanPath account</h1>
+    {% if errors %}<div class="alert alert-danger" role="alert" data-testid="form-error">Please fix the highlighted fields.</div>{% endif %}
+    <form method="post" action="/register" class="card card-body" novalidate>
+      {{ ui.input("full_name", "Full name", errors, form.full_name, attrs='autocomplete="name" maxlength="100" required') }}
+      {{ ui.input("email", "Email", errors, form.email, type="email", attrs='autocomplete="email" maxlength="254" required') }}
+      {{ ui.input("password", "Password", errors, "", type="password", help="At least 8 characters, with upper-case and lower-case letters and a digit.", attrs='autocomplete="new-password" maxlength="64" required') }}
+      {{ ui.input("confirm_password", "Confirm password", errors, "", type="password", attrs='autocomplete="new-password" maxlength="64" required') }}
+      {{ ui.input("date_of_birth", "Date of birth", errors, form.date_of_birth, type="date", help="You must be 21 to 60 years old to borrow.", attrs='autocomplete="bday" required') }}
+      {{ ui.input("phone", "Mobile number (optional)", errors, form.phone, type="tel", help="10 digits, starting with 6, 7, 8 or 9.", attrs='autocomplete="tel-national" maxlength="10" inputmode="numeric"') }}
+      <button class="btn btn-primary w-100" type="submit">Create account</button>
+    </form>
+    <p class="mt-3">Already registered? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}
