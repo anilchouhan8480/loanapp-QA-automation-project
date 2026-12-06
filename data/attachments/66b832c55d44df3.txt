@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 158
+Content-Type: application/json
+
+{
+  "email": "customer.51729d6fb7e4@example.com",
+  "password": "***",
+  "full_name": "Pranav Cheema",
+  "date_of_birth": "1977-12-06",
+  "phone": "7076136657"
+}
+
+--> HTTP 201 (9 ms)
+date: Sun, 06 Dec 2026 16:34:07 GMT
+server: uvicorn
+content-length: 149
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 15,
+  "email": "customer.51729d6fb7e4@example.com",
+  "full_name": "Pranav Cheema",
+  "role": "CUSTOMER",
+  "date_of_birth": "1977-12-06",
+  "phone": "7076136657"
+}

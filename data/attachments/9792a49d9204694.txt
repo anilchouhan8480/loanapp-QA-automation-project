@@ -1,0 +1,5 @@
+SELECT * FROM loans WHERE id = :id
+params: {'id': 170}
+
+1 row(s)
+{'id': 170, 'reference': 'LP-2026-000170', 'customer_id': 170, 'product': 'PERSONAL', 'amount_paise': 20000000, 'tenure_months': 24, 'annual_rate_bps': 1350, 'emi_paise': 955540, 'monthly_income_paise': 8000000, 'employment_type': 'SALARIED', 'pan': 'TGQPQ0480G', 'status': 'APPROVED', 'credit_score': 780, 'credit_band': 'EXCELLENT', 'decision_reasons': None, 'decision_remarks': 'Approved.', 'recommended_by_id': 1, 'decided_by_id': 2, 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 17, 483268), 'updated_at': datetime.datetime(2026, 12, 6, 16, 35, 19, 54817), 'submitted_at': datetime.datetime(2026, 12, 6, 16, 35, 17, 498679), 'decided_at': datetime.datetime(2026, 12, 6, 16, 35, 19, 54817)}

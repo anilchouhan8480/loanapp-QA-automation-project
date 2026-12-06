@@ -1,0 +1,63 @@
+POST http://127.0.0.1:57081/api/loans/178/reject
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 20
+Content-Type: application/json
+
+{
+  "remarks": "abcde"
+}
+
+--> HTTP 200 (8 ms)
+date: Sun, 06 Dec 2026 16:35:25 GMT
+server: uvicorn
+content-length: 869
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 178,
+  "reference": "LP-2026-000178",
+  "customer_id": 202,
+  "customer_name": "Chameli Luthra",
+  "product": "PERSONAL",
+  "amount": 200000.0,
+  "tenure_months": 24,
+  "annual_rate": 13.5,
+  "emi": 9555.4,
+  "monthly_income": 80000.0,
+  "employment_type": "SALARIED",
+  "pan": "VLGPR0480W",
+  "status": "REJECTED",
+  "credit_score": 780,
+  "credit_band": "EXCELLENT",
+  "decision_reasons": [
+    "MANUAL_REVIEW"
+  ],
+  "decision_remarks": "abcde",
+  "recommended_by": null,
+  "decided_by": "Priya Sharma",
+  "created_at": "2026-12-06T16:35:23.650105Z",
+  "updated_at": "2026-12-06T16:35:25.216116Z",
+  "submitted_at": "2026-12-06T16:35:23.665272Z",
+  "decided_at": "2026-12-06T16:35:25.216116Z",
+  "documents": [
+    {
+      "id": 124,
+      "doc_type": "PAN_CARD",
+      "filename": "pan-card.pdf",
+      "content_type": "application/pdf",
+      "size_bytes": 77,
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "uploaded_at": "2026-12-06T16:35:23.658652Z"
+    }
+  ],
+  "allowed_actions": []
+}

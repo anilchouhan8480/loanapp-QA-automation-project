@@ -1,0 +1,5 @@
+SELECT (SELECT COUNT(*) FROM documents d LEFT JOIN loans l ON l.id = d.loan_id WHERE l.id IS NULL) + (SELECT COUNT(*) FROM installments i LEFT JOIN loans l ON l.id = i.loan_id WHERE l.id IS NULL) + (SELECT COUNT(*) FROM audit_events a LEFT JOIN loans l ON l.id = a.loan_id WHERE l.id IS NULL) AS orphans
+params: {}
+
+1 row(s)
+{'orphans': 0}

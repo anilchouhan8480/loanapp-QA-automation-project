@@ -1,0 +1,40 @@
+GET http://127.0.0.1:46559/api/dashboard?product=PERSONAL
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (5 ms)
+date: Sun, 06 Dec 2026 16:35:39 GMT
+server: uvicorn
+content-length: 308
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "product": "PERSONAL",
+  "applications": 108,
+  "approved": 28,
+  "rejected": 25,
+  "pending_approval": 13,
+  "under_review": 40,
+  "approval_rate": 52.83,
+  "approved_amount": 5760000.0,
+  "average_approved_amount": 205714.29,
+  "by_product": [
+    {
+      "product": "PERSONAL",
+      "applications": 108,
+      "approved": 28,
+      "rejected": 25,
+      "approved_amount": 5760000.0
+    }
+  ]
+}

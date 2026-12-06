@@ -1,0 +1,54 @@
+SELECT reference, product, status, amount_paise, emi_paise, tenure_months FROM loans WHERE submitted_at IS NOT NULL ORDER BY id
+params: {}
+
+114 row(s)
+{'reference': 'LP-2026-000001', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 30000000, 'emi_paise': 1018059, 'tenure_months': 36}
+{'reference': 'LP-2026-000002', 'product': 'VEHICLE', 'status': 'PENDING_APPROVAL', 'amount_paise': 80000000, 'emi_paise': 1670392, 'tenure_months': 60}
+{'reference': 'LP-2026-000003', 'product': 'EDUCATION', 'status': 'UNDER_REVIEW', 'amount_paise': 60000000, 'emi_paise': 1011640, 'tenure_months': 84}
+{'reference': 'LP-2026-000004', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 15000000, 'emi_paise': 716655, 'tenure_months': 24}
+{'reference': 'LP-2026-000005', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000009', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 1000000, 'emi_paise': 89552, 'tenure_months': 12}
+{'reference': 'LP-2026-000011', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 1000000, 'emi_paise': 89552, 'tenure_months': 12}
+{'reference': 'LP-2026-000013', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 40000000, 'emi_paise': 3582081, 'tenure_months': 12}
+{'reference': 'LP-2026-000016', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000025', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000026', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000027', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000028', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000029', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000030', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000031', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000032', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000033', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000034', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000035', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000036', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000037', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 1000000, 'emi_paise': 173290, 'tenure_months': 6}
+{'reference': 'LP-2026-000038', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000039', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 30000000, 'emi_paise': 1018059, 'tenure_months': 36}
+{'reference': 'LP-2026-000040', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000041', 'product': 'VEHICLE', 'status': 'APPROVED', 'amount_paise': 150000000, 'emi_paise': 2432436, 'tenure_months': 84}
+{'reference': 'LP-2026-000042', 'product': 'PERSONAL', 'status': 'CANCELLED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000043', 'product': 'EDUCATION', 'status': 'APPROVED', 'amount_paise': 100000000, 'emi_paise': 1349350, 'tenure_months': 120}
+{'reference': 'LP-2026-000044', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000056', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000057', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000059', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000060', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000062', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000064', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000066', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000068', 'product': 'PERSONAL', 'status': 'CANCELLED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000069', 'product': 'PERSONAL', 'status': 'PENDING_APPROVAL', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000070', 'product': 'PERSONAL', 'status': 'PENDING_APPROVAL', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000071', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000072', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000073', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000074', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000077', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000080', 'product': 'PERSONAL', 'status': 'UNDER_REVIEW', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000081', 'product': 'PERSONAL', 'status': 'PENDING_APPROVAL', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000082', 'product': 'PERSONAL', 'status': 'PENDING_APPROVAL', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000083', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000084', 'product': 'PERSONAL', 'status': 'APPROVED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}
+{'reference': 'LP-2026-000085', 'product': 'PERSONAL', 'status': 'REJECTED', 'amount_paise': 20000000, 'emi_paise': 955540, 'tenure_months': 24}

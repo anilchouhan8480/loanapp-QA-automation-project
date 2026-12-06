@@ -1,0 +1,23 @@
+GET http://127.0.0.1:50517/api/reports/loans.csv?product=VEHICLE
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (3 ms)
+date: Sun, 06 Dec 2026 16:34:55 GMT
+server: uvicorn
+content-disposition: attachment; filename="loanpath-applications.csv"
+content-length: 213
+content-type: text/csv; charset=utf-8
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+reference,product,applicant,amount,tenure_months,annual_rate,emi,status,credit_score,submitted_at,decided_at
+LP-2026-000002,VEHICLE,Rahul Verma,800000.00,60,9.25,16703.92,PENDING_APPROVAL,780,2026-12-06T16:34:54,

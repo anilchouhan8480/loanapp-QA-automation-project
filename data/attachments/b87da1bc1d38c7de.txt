@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 158
+Content-Type: application/json
+
+{
+  "email": "customer.8a57cfb9ce7f@example.com",
+  "password": "***",
+  "full_name": "Ishanvi Atwal",
+  "date_of_birth": "1974-12-06",
+  "phone": "9265142346"
+}
+
+--> HTTP 201 (7 ms)
+date: Sun, 06 Dec 2026 16:35:29 GMT
+server: uvicorn
+content-length: 150
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 219,
+  "email": "customer.8a57cfb9ce7f@example.com",
+  "full_name": "Ishanvi Atwal",
+  "role": "CUSTOMER",
+  "date_of_birth": "1974-12-06",
+  "phone": "9265142346"
+}

@@ -1,0 +1,59 @@
+PUT http://127.0.0.1:57081/api/loans/63
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 140
+Content-Type: application/json
+
+{
+  "product": "EDUCATION",
+  "amount": 600000,
+  "tenure_months": 84,
+  "monthly_income": 80000,
+  "employment_type": "SALARIED",
+  "pan": "YZKPM0480I"
+}
+
+--> HTTP 200 (7 ms)
+date: Sun, 06 Dec 2026 16:34:26 GMT
+server: uvicorn
+content-length: 567
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 63,
+  "reference": "LP-2026-000063",
+  "customer_id": 76,
+  "customer_name": "Wyatt Deo",
+  "product": "EDUCATION",
+  "amount": 600000.0,
+  "tenure_months": 84,
+  "annual_rate": 10.5,
+  "emi": 10116.4,
+  "monthly_income": 80000.0,
+  "employment_type": "SALARIED",
+  "pan": "YZKPM0480I",
+  "status": "DRAFT",
+  "credit_score": null,
+  "credit_band": null,
+  "decision_reasons": [],
+  "decision_remarks": null,
+  "recommended_by": null,
+  "decided_by": null,
+  "created_at": "2026-12-06T16:34:26.885610Z",
+  "updated_at": "2026-12-06T16:34:26.894182Z",
+  "submitted_at": null,
+  "decided_at": null,
+  "documents": [],
+  "allowed_actions": [
+    "submit",
+    "cancel"
+  ]
+}

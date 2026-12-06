@@ -1,0 +1,5 @@
+SELECT COUNT(*) AS n FROM loans WHERE status = 'SUBMITTED'
+params: {}
+
+1 row(s)
+{'n': 0}

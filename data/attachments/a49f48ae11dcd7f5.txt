@@ -1,0 +1,31 @@
+POST http://127.0.0.1:57081/api/loans/46/documents
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 339
+Content-Type: multipart/form-data; boundary=e05f46be0d126667e633375548a45264
+
+<339 bytes of multipart/form-data; boundary=e05f46be0d126667e633375548a45264>
+
+--> HTTP 201 (6 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 220
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 37,
+  "doc_type": "PAN_CARD",
+  "filename": "pan-card.png",
+  "content_type": "image/png",
+  "size_bytes": 69,
+  "sha256": "4ffb8102f160d2020aa9f3fef482e71f07371c9c8343ea84f62f5c2a97d69293",
+  "uploaded_at": "2026-12-06T16:34:25.866415Z"
+}

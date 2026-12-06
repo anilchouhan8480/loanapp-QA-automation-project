@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 158
+Content-Type: application/json
+
+{
+  "email": "customer.c289e1bc9b99@example.com",
+  "password": "***",
+  "full_name": "Ekapad Shroff",
+  "date_of_birth": "1993-12-06",
+  "phone": "8605935906"
+}
+
+--> HTTP 201 (9 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 149
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 67,
+  "email": "customer.c289e1bc9b99@example.com",
+  "full_name": "Ekapad Shroff",
+  "role": "CUSTOMER",
+  "date_of_birth": "1993-12-06",
+  "phone": "8605935906"
+}

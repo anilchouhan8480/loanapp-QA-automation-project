@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 157
+Content-Type: application/json
+
+{
+  "email": "customer.6534d02abc9b@example.com",
+  "password": "***",
+  "full_name": "Damini Gopal",
+  "date_of_birth": "2007-12-06",
+  "phone": "7517256309"
+}
+
+--> HTTP 201 (8 ms)
+date: Sun, 06 Dec 2026 16:34:07 GMT
+server: uvicorn
+content-length: 148
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 22,
+  "email": "customer.6534d02abc9b@example.com",
+  "full_name": "Damini Gopal",
+  "role": "CUSTOMER",
+  "date_of_birth": "2007-12-06",
+  "phone": "7517256309"
+}

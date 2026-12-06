@@ -1,0 +1,28 @@
+POST http://127.0.0.1:57081/api/loans/52/documents
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 359
+Content-Type: multipart/form-data; boundary=6409193ee7a92ab4b3f69f45a96e8e74
+
+<359 bytes of multipart/form-data; boundary=6409193ee7a92ab4b3f69f45a96e8e74>
+
+--> HTTP 415 (4 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 96
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "UNSUPPORTED_FILE_TYPE",
+    "message": "Only PDF, PNG and JPEG files are accepted"
+  }
+}

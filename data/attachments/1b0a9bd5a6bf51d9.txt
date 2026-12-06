@@ -1,0 +1,37 @@
+POST http://127.0.0.1:60471/api/auth/login
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 74
+Content-Type: application/json
+
+{
+  "email": "customer.350227af0b38@example.com",
+  "password": "***"
+}
+
+--> HTTP 200 (9 ms)
+date: Sun, 06 Dec 2026 16:34:46 GMT
+server: uvicorn
+content-length: 381
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "access_token": "***",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "id": 24,
+    "email": "customer.350227af0b38@example.com",
+    "full_name": "Suhani Apte",
+    "role": "CUSTOMER",
+    "date_of_birth": "1986-12-06",
+    "phone": "9254652552"
+  }
+}

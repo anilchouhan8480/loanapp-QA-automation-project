@@ -1,0 +1,60 @@
+POST http://127.0.0.1:57081/api/loans/134/submit
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 0
+
+
+
+--> HTTP 202 (6 ms)
+date: Sun, 06 Dec 2026 16:35:01 GMT
+server: uvicorn
+content-length: 814
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 134,
+  "reference": "LP-2026-000134",
+  "customer_id": 147,
+  "customer_name": "George Basu",
+  "product": "PERSONAL",
+  "amount": 10000.0,
+  "tenure_months": 12,
+  "annual_rate": 13.5,
+  "emi": 895.52,
+  "monthly_income": 50000.0,
+  "employment_type": "SALARIED",
+  "pan": "HOXPZ0480P",
+  "status": "SUBMITTED",
+  "credit_score": null,
+  "credit_band": null,
+  "decision_reasons": [],
+  "decision_remarks": null,
+  "recommended_by": null,
+  "decided_by": null,
+  "created_at": "2026-12-06T16:35:01.373234Z",
+  "updated_at": "2026-12-06T16:35:01.388203Z",
+  "submitted_at": "2026-12-06T16:35:01.388203Z",
+  "decided_at": null,
+  "documents": [
+    {
+      "id": 99,
+      "doc_type": "PAN_CARD",
+      "filename": "pan-card.pdf",
+      "content_type": "application/pdf",
+      "size_bytes": 77,
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "uploaded_at": "2026-12-06T16:35:01.381280Z"
+    }
+  ],
+  "allowed_actions": [
+    "cancel"
+  ]
+}

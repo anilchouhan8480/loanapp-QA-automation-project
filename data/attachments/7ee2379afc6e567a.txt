@@ -1,0 +1,6 @@
+SELECT status, COUNT(*) AS n, COALESCE(SUM(amount_paise), 0) AS amount FROM loans WHERE submitted_at IS NOT NULL AND product = :product GROUP BY status
+params: {'product': 'EDUCATION'}
+
+2 row(s)
+{'status': 'APPROVED', 'n': 1, 'amount': Decimal('100000000')}
+{'status': 'UNDER_REVIEW', 'n': 1, 'amount': Decimal('60000000')}

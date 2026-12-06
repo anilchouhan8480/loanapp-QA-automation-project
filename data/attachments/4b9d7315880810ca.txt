@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 157
+Content-Type: application/json
+
+{
+  "email": "customer.094d540cf103@example.com",
+  "password": "***",
+  "full_name": "Bhavika Loke",
+  "date_of_birth": "1979-12-06",
+  "phone": "7358510618"
+}
+
+--> HTTP 201 (9 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 148
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 68,
+  "email": "customer.094d540cf103@example.com",
+  "full_name": "Bhavika Loke",
+  "role": "CUSTOMER",
+  "date_of_birth": "1979-12-06",
+  "phone": "7358510618"
+}

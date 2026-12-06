@@ -1,0 +1,35 @@
+POST http://127.0.0.1:60471/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 155
+Content-Type: application/json
+
+{
+  "email": "customer.60a48d2c0813@example.com",
+  "password": "***",
+  "full_name": "Daksh Keer",
+  "date_of_birth": "1973-12-06",
+  "phone": "8584111580"
+}
+
+--> HTTP 201 (37 ms)
+date: Sun, 06 Dec 2026 16:34:37 GMT
+server: uvicorn
+content-length: 146
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 11,
+  "email": "customer.60a48d2c0813@example.com",
+  "full_name": "Daksh Keer",
+  "role": "CUSTOMER",
+  "date_of_birth": "1973-12-06",
+  "phone": "8584111580"
+}

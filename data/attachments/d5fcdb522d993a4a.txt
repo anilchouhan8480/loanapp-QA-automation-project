@@ -1,0 +1,59 @@
+GET http://127.0.0.1:45205/api/loans/16
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (5 ms)
+date: Sun, 06 Dec 2026 16:34:30 GMT
+server: uvicorn
+content-length: 827
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 16,
+  "reference": "LP-2026-000016",
+  "customer_id": 20,
+  "customer_name": "Jagrati Cheema",
+  "product": "PERSONAL",
+  "amount": 300000.0,
+  "tenure_months": 36,
+  "annual_rate": 13.5,
+  "emi": 10180.59,
+  "monthly_income": 80000.0,
+  "employment_type": "SALARIED",
+  "pan": "DRNPK0480N",
+  "status": "UNDER_REVIEW",
+  "credit_score": 780,
+  "credit_band": "EXCELLENT",
+  "decision_reasons": [],
+  "decision_remarks": null,
+  "recommended_by": null,
+  "decided_by": null,
+  "created_at": "2026-12-06T16:34:29.210083Z",
+  "updated_at": "2026-12-06T16:34:30.747857Z",
+  "submitted_at": "2026-12-06T16:34:29.242635Z",
+  "decided_at": null,
+  "documents": [
+    {
+      "id": 12,
+      "doc_type": "PAN_CARD",
+      "filename": "pan-card.pdf",
+      "content_type": "application/pdf",
+      "size_bytes": 77,
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "uploaded_at": "2026-12-06T16:34:29.230375Z"
+    }
+  ],
+  "allowed_actions": [
+    "cancel"
+  ]
+}

@@ -1,0 +1,5 @@
+SELECT actor_id, remarks FROM audit_events WHERE loan_id = :id AND action = 'REJECTED'
+params: {'id': 172}
+
+1 row(s)
+{'actor_id': 1, 'remarks': 'Employment could not be verified.'}

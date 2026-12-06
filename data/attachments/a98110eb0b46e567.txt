@@ -1,0 +1,35 @@
+POST http://127.0.0.1:45205/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 157
+Content-Type: application/json
+
+{
+  "email": "customer.1a996f57a202@example.com",
+  "password": "***",
+  "full_name": "Pranav Ghosh",
+  "date_of_birth": "1979-12-06",
+  "phone": "6466441709"
+}
+
+--> HTTP 201 (14 ms)
+date: Sun, 06 Dec 2026 16:34:29 GMT
+server: uvicorn
+content-length: 148
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 23,
+  "email": "customer.1a996f57a202@example.com",
+  "full_name": "Pranav Ghosh",
+  "role": "CUSTOMER",
+  "date_of_birth": "1979-12-06",
+  "phone": "6466441709"
+}

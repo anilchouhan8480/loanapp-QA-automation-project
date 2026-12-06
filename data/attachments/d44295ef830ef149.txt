@@ -1,0 +1,6 @@
+{
+    'pan': 'WNDPR0400P',
+    'score': 700,
+    'band': 'GOOD',
+    'reportId': 'CB-54B9146CE3'
+}

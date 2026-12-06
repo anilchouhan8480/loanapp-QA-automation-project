@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 155
+Content-Type: application/json
+
+{
+  "email": "customer.488204f225d5@example.com",
+  "password": "***",
+  "full_name": "Ansh Lanka",
+  "date_of_birth": "1975-12-06",
+  "phone": "7416112759"
+}
+
+--> HTTP 201 (7 ms)
+date: Sun, 06 Dec 2026 16:34:24 GMT
+server: uvicorn
+content-length: 146
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 51,
+  "email": "customer.488204f225d5@example.com",
+  "full_name": "Ansh Lanka",
+  "role": "CUSTOMER",
+  "date_of_birth": "1975-12-06",
+  "phone": "7416112759"
+}

@@ -1,0 +1,30 @@
+POST http://127.0.0.1:57081/api/loans/128/submit
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 0
+
+
+
+--> HTTP 422 (5 ms)
+date: Sun, 06 Dec 2026 16:35:01 GMT
+server: uvicorn
+content-length: 133
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "NOT_ELIGIBLE",
+    "message": "This application does not meet the eligibility rules",
+    "reasons": [
+      "INCOME_BELOW_MINIMUM"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+POST http://127.0.0.1:60471/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 156
+Content-Type: application/json
+
+{
+  "email": "customer.28957a2c0b0b@example.com",
+  "password": "***",
+  "full_name": "Raghav Tank",
+  "date_of_birth": "1983-12-06",
+  "phone": "9708234465"
+}
+
+--> HTTP 201 (18 ms)
+date: Sun, 06 Dec 2026 16:34:46 GMT
+server: uvicorn
+content-length: 147
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 23,
+  "email": "customer.28957a2c0b0b@example.com",
+  "full_name": "Raghav Tank",
+  "role": "CUSTOMER",
+  "date_of_birth": "1983-12-06",
+  "phone": "9708234465"
+}

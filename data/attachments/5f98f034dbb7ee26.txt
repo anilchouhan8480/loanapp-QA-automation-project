@@ -1,0 +1,31 @@
+POST http://127.0.0.1:57081/api/loans/49/documents
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 2097432
+Content-Type: multipart/form-data; boundary=0b304e66beda25ed33ff5d6dedf2b87b
+
+<2097432 bytes of multipart/form-data; boundary=0b304e66beda25ed33ff5d6dedf2b87b>
+
+--> HTTP 201 (33 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 235
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 40,
+  "doc_type": "INCOME_PROOF",
+  "filename": "document.pdf",
+  "content_type": "application/pdf",
+  "size_bytes": 2097152,
+  "sha256": "9b8831bd6a70c092e54f12bb022eaf54462ba8e29942806f087aecd9a7f5e3a2",
+  "uploaded_at": "2026-12-06T16:34:25.987308Z"
+}

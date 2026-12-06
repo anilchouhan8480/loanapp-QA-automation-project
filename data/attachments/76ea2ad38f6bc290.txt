@@ -1,0 +1,6 @@
+{
+    'pan': 'AZZPJ0399V',
+    'score': 699,
+    'band': 'FAIR',
+    'reportId': 'CB-703040B16D'
+}

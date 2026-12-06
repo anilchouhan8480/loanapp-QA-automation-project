@@ -1,0 +1,40 @@
+GET http://127.0.0.1:40037/api/dashboard?product=VEHICLE
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:34:37 GMT
+server: uvicorn
+content-length: 276
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "product": "VEHICLE",
+  "applications": 1,
+  "approved": 0,
+  "rejected": 0,
+  "pending_approval": 1,
+  "under_review": 0,
+  "approval_rate": 0.0,
+  "approved_amount": 0.0,
+  "average_approved_amount": 0.0,
+  "by_product": [
+    {
+      "product": "VEHICLE",
+      "applications": 1,
+      "approved": 0,
+      "rejected": 0,
+      "approved_amount": 0.0
+    }
+  ]
+}

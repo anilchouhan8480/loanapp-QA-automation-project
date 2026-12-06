@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 159
+Content-Type: application/json
+
+{
+  "email": "customer.550a1414725e@example.com",
+  "password": "***",
+  "full_name": "Pushti Prakash",
+  "date_of_birth": "1997-12-06",
+  "phone": "8300223256"
+}
+
+--> HTTP 201 (7 ms)
+date: Sun, 06 Dec 2026 16:35:07 GMT
+server: uvicorn
+content-length: 151
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 156,
+  "email": "customer.550a1414725e@example.com",
+  "full_name": "Pushti Prakash",
+  "role": "CUSTOMER",
+  "date_of_birth": "1997-12-06",
+  "phone": "8300223256"
+}

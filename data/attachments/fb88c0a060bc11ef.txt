@@ -1,0 +1,54 @@
+GET http://127.0.0.1:46559/api/dashboard
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:35:42 GMT
+server: uvicorn
+content-length: 490
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "product": null,
+  "applications": 114,
+  "approved": 31,
+  "rejected": 26,
+  "pending_approval": 14,
+  "under_review": 41,
+  "approval_rate": 54.39,
+  "approved_amount": 8383000.0,
+  "average_approved_amount": 270419.35,
+  "by_product": [
+    {
+      "product": "PERSONAL",
+      "applications": 110,
+      "approved": 29,
+      "rejected": 26,
+      "approved_amount": 5883000.0
+    },
+    {
+      "product": "VEHICLE",
+      "applications": 2,
+      "approved": 1,
+      "rejected": 0,
+      "approved_amount": 1500000.0
+    },
+    {
+      "product": "EDUCATION",
+      "applications": 2,
+      "approved": 1,
+      "rejected": 0,
+      "approved_amount": 1000000.0
+    }
+  ]
+}

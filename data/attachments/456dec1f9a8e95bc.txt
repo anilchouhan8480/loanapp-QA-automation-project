@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 157
+Content-Type: application/json
+
+{
+  "email": "customer.4455fdb846b5@example.com",
+  "password": "***",
+  "full_name": "Wridesh Dyal",
+  "date_of_birth": "1974-12-06",
+  "phone": "9084883152"
+}
+
+--> HTTP 201 (7 ms)
+date: Sun, 06 Dec 2026 16:34:45 GMT
+server: uvicorn
+content-length: 149
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 114,
+  "email": "customer.4455fdb846b5@example.com",
+  "full_name": "Wridesh Dyal",
+  "role": "CUSTOMER",
+  "date_of_birth": "1974-12-06",
+  "phone": "9084883152"
+}

@@ -1,0 +1,6 @@
+{
+    'pan': 'APGPO0349A',
+    'score': 649,
+    'band': 'POOR',
+    'reportId': 'CB-156D939500'
+}

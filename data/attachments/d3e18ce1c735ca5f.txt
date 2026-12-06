@@ -1,0 +1,62 @@
+GET http://127.0.0.1:57081/api/loans/42/history
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:34:24 GMT
+server: uvicorn
+content-length: 768
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+[
+  {
+    "id": 139,
+    "action": "CREATED",
+    "from_status": null,
+    "to_status": "DRAFT",
+    "remarks": null,
+    "actor_name": "Forum Comar",
+    "actor_role": "CUSTOMER",
+    "created_at": "2026-12-06T16:34:22.762489Z"
+  },
+  {
+    "id": 140,
+    "action": "DOCUMENT_UPLOADED",
+    "from_status": "DRAFT",
+    "to_status": "DRAFT",
+    "remarks": "PAN_CARD: pan-card.pdf",
+    "actor_name": "Forum Comar",
+    "actor_role": "CUSTOMER",
+    "created_at": "2026-12-06T16:34:22.770064Z"
+  },
+  {
+    "id": 141,
+    "action": "SUBMITTED",
+    "from_status": "DRAFT",
+    "to_status": "SUBMITTED",
+    "remarks": null,
+    "actor_name": "Forum Comar",
+    "actor_role": "CUSTOMER",
+    "created_at": "2026-12-06T16:34:22.776534Z"
+  },
+  {
+    "id": 142,
+    "action": "CANCELLED",
+    "from_status": "SUBMITTED",
+    "to_status": "CANCELLED",
+    "remarks": null,
+    "actor_name": "Forum Comar",
+    "actor_role": "CUSTOMER",
+    "created_at": "2026-12-06T16:34:22.782975Z"
+  }
+]

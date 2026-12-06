@@ -1,0 +1,4 @@
+SELECT reference, COUNT(*) AS n FROM loans GROUP BY reference HAVING COUNT(*) > 1
+params: {}
+
+0 row(s)

@@ -1,0 +1,6 @@
+{
+    'pan': 'BZZPT0450A',
+    'score': 750,
+    'band': 'EXCELLENT',
+    'reportId': 'CB-49BD6C5D3B'
+}

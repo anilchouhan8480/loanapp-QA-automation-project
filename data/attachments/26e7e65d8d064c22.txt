@@ -1,0 +1,26 @@
+GET http://127.0.0.1:57081/api/loans/121/status
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:34:57 GMT
+server: uvicorn
+content-length: 103
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 121,
+  "reference": "LP-2026-000121",
+  "status": "SUBMITTED",
+  "updated_at": "2026-12-06T16:34:57.638858Z"
+}

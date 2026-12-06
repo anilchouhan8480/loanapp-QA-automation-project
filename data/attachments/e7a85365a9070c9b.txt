@@ -1,0 +1,206 @@
+GET http://127.0.0.1:57081/api/loans/136/schedule
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:35:03 GMT
+server: uvicorn
+content-length: 4258
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "loan_id": 136,
+  "reference": "LP-2026-000136",
+  "emi": 10180.59,
+  "total_payment": 366501.06,
+  "total_interest": 66501.06,
+  "installments": [
+    {
+      "number": 1,
+      "due_date": "2027-01-06",
+      "payment": 10180.59,
+      "principal": 6805.59,
+      "interest": 3375.0,
+      "balance": 293194.41
+    },
+    {
+      "number": 2,
+      "due_date": "2027-02-06",
+      "payment": 10180.59,
+      "principal": 6882.15,
+      "interest": 3298.44,
+      "balance": 286312.26
+    },
+    {
+      "number": 3,
+      "due_date": "2027-03-06",
+      "payment": 10180.59,
+      "principal": 6959.58,
+      "interest": 3221.01,
+      "balance": 279352.68
+    },
+    {
+      "number": 4,
+      "due_date": "2027-04-06",
+      "payment": 10180.59,
+      "principal": 7037.87,
+      "interest": 3142.72,
+      "balance": 272314.81
+    },
+    {
+      "number": 5,
+      "due_date": "2027-05-06",
+      "payment": 10180.59,
+      "principal": 7117.05,
+      "interest": 3063.54,
+      "balance": 265197.76
+    },
+    {
+      "number": 6,
+      "due_date": "2027-06-06",
+      "payment": 10180.59,
+      "principal": 7197.12,
+      "interest": 2983.47,
+      "balance": 258000.64
+    },
+    {
+      "number": 7,
+      "due_date": "2027-07-06",
+      "payment": 10180.59,
+      "principal": 7278.08,
+      "interest": 2902.51,
+      "balance": 250722.56
+    },
+    {
+      "number": 8,
+      "due_date": "2027-08-06",
+      "payment": 10180.59,
+      "principal": 7359.96,
+      "interest": 2820.63,
+      "balance": 243362.6
+    },
+    {
+      "number": 9,
+      "due_date": "2027-09-06",
+      "payment": 10180.59,
+      "principal": 7442.76,
+      "interest": 2737.83,
+      "balance": 235919.84
+    },
+    {
+      "number": 10,
+      "due_date": "2027-10-06",
+      "payment": 10180.59,
+      "principal": 7526.49,
+      "interest": 2654.1,
+      "balance": 228393.35
+    },
+    {
+      "number": 11,
+      "due_date": "2027-11-06",
+      "payment": 10180.59,
+      "principal": 7611.16,
+      "interest": 2569.43,
+      "balance": 220782.19
+    },
+    {
+      "number": 12,
+      "due_date": "2027-12-06",
+      "payment": 10180.59,
+      "principal": 7696.79,
+      "interest": 2483.8,
+      "balance": 213085.4
+    },
+    {
+      "number": 13,
+      "due_date": "2028-01-06",
+      "payment": 10180.59,
+      "principal": 7783.38,
+      "interest": 2397.21,
+      "balance": 205302.02
+    },
+    {
+      "number": 14,
+      "due_date": "2028-02-06",
+      "payment": 10180.59,
+      "principal": 7870.94,
+      "interest": 2309.65,
+      "balance": 197431.08
+    },
+    {
+      "number": 15,
+      "due_date": "2028-03-06",
+      "payment": 10180.59,
+      "principal": 7959.49,
+      "interest": 2221.1,
+      "balance": 189471.59
+    },
+    {
+      "number": 16,
+      "due_date": "2028-04-06",
+      "payment": 10180.59,
+      "principal": 8049.03,
+      "interest": 2131.56,
+      "balance": 181422.56
+    },
+    {
+      "number": 17,
+      "due_date": "2028-05-06",
+      "payment": 10180.59,
+      "principal": 8139.59,
+      "interest": 2041.0,
+      "balance": 173282.97
+    },
+    {
+      "number": 18,
+      "due_date": "2028-06-06",
+      "payment": 10180.59,
+      "principal": 8231.16,
+      "interest": 1949.43,
+      "balance": 165051.81
+    },
+    {
+      "number": 19,
+      "due_date": "2028-07-06",
+      "payment": 10180.59,
+      "principal": 8323.76,
+      "interest": 1856.83,
+      "balance": 156728.05
+    },
+    {
+      "number": 20,
+      "due_date": "2028-08-06",
+      "payment": 10180.59,
+      "principal": 8417.4,
+      "interest": 1763.19,
+      "balance": 148310.65
+    },
+    {
+      "number": 21,
+      "due_date": "2028-09-06",
+      "payment": 10180.59,
+      "principal": 8512.1,
+      "interest": 1668.49,
+      "balance": 139798.55
+    },
+    {
+      "number": 22,
+      "due_date": "2028-10-06",
+      "payment": 10180.59,
+      "principal": 8607.86,
+      "interest": 1572.73,
+      "balance": 131190.69
+    },
+    {
+      "number": 23,
+      "due_d

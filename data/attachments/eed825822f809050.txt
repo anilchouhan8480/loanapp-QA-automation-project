@@ -1,0 +1,59 @@
+GET http://127.0.0.1:57081/api/loans/140
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:35:06 GMT
+server: uvicorn
+content-length: 825
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 140,
+  "reference": "LP-2026-000140",
+  "customer_id": 153,
+  "customer_name": "Oeshi Sen",
+  "product": "PERSONAL",
+  "amount": 300000.0,
+  "tenure_months": 36,
+  "annual_rate": 13.5,
+  "emi": 10180.59,
+  "monthly_income": 90000.0,
+  "employment_type": "SALARIED",
+  "pan": "FJAPY0480I",
+  "status": "UNDER_REVIEW",
+  "credit_score": 780,
+  "credit_band": "EXCELLENT",
+  "decision_reasons": [],
+  "decision_remarks": null,
+  "recommended_by": null,
+  "decided_by": null,
+  "created_at": "2026-12-06T16:35:04.712814Z",
+  "updated_at": "2026-12-06T16:35:06.234352Z",
+  "submitted_at": "2026-12-06T16:35:04.730768Z",
+  "decided_at": null,
+  "documents": [
+    {
+      "id": 105,
+      "doc_type": "PAN_CARD",
+      "filename": "pan-card.pdf",
+      "content_type": "application/pdf",
+      "size_bytes": 77,
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "uploaded_at": "2026-12-06T16:35:04.723323Z"
+    }
+  ],
+  "allowed_actions": [
+    "cancel"
+  ]
+}

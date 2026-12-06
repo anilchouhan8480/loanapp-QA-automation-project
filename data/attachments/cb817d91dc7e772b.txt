@@ -1,0 +1,5 @@
+SELECT password_hash FROM users WHERE id = :id
+params: {'id': 175}
+
+1 row(s)
+{'password_hash': 'pbkdf2_sha256$20000$7ccf9958aae7004c1585549ff0849bcf$c34d4753ce8ee8e42f1c1de5adb89189180c429d7f9b1759e67e1cc114232bca'}

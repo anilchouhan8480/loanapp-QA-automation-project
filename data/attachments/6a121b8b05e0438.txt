@@ -1,0 +1,31 @@
+GET http://127.0.0.1:57081/api/emi?product=PERSONAL&amount=10000&tenure_months=5
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+
+
+
+--> HTTP 422 (1 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 189
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Please correct the highlighted fields",
+    "fields": [
+      {
+        "field": "tenure_months",
+        "message": "Personal Loan tenure must be between 6 and 60 months"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+POST http://127.0.0.1:57081/api/loans/50/documents
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 2097433
+Content-Type: multipart/form-data; boundary=30838e343dab3ca713f12211ba55b6f6
+
+<2097433 bytes of multipart/form-data; boundary=30838e343dab3ca713f12211ba55b6f6>
+
+--> HTTP 413 (10 ms)
+date: Sun, 06 Dec 2026 16:34:25 GMT
+server: uvicorn
+content-length: 77
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "FILE_TOO_LARGE",
+    "message": "Files must be 2 MB or smaller"
+  }
+}

@@ -1,0 +1,30 @@
+POST http://127.0.0.1:57081/api/loans/139/reject
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 48
+Content-Type: application/json
+
+{
+  "remarks": "Checked by the permission matrix."
+}
+
+--> HTTP 409 (4 ms)
+date: Sun, 06 Dec 2026 16:35:05 GMT
+server: uvicorn
+content-length: 97
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "INVALID_TRANSITION",
+    "message": "Cannot reject an application that is approved"
+  }
+}

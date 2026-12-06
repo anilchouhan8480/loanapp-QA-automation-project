@@ -1,0 +1,40 @@
+GET http://127.0.0.1:46559/api/dashboard?product=EDUCATION
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:35:39 GMT
+server: uvicorn
+content-length: 300
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "product": "EDUCATION",
+  "applications": 2,
+  "approved": 1,
+  "rejected": 0,
+  "pending_approval": 0,
+  "under_review": 1,
+  "approval_rate": 100.0,
+  "approved_amount": 1000000.0,
+  "average_approved_amount": 1000000.0,
+  "by_product": [
+    {
+      "product": "EDUCATION",
+      "applications": 2,
+      "approved": 1,
+      "rejected": 0,
+      "approved_amount": 1000000.0
+    }
+  ]
+}

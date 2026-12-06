@@ -1,0 +1,6 @@
+{
+    'pan': 'YQTPE0600H',
+    'score': 900,
+    'band': 'EXCELLENT',
+    'reportId': 'CB-EF1496591D'
+}

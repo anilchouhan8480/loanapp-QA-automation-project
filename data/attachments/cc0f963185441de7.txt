@@ -1,0 +1,35 @@
+POST http://127.0.0.1:57081/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 156
+Content-Type: application/json
+
+{
+  "email": "customer.810a6f19af7c@example.com",
+  "password": "***",
+  "full_name": "Ekansh Nagy",
+  "date_of_birth": "1973-12-06",
+  "phone": "8971459013"
+}
+
+--> HTTP 201 (7 ms)
+date: Sun, 06 Dec 2026 16:35:25 GMT
+server: uvicorn
+content-length: 148
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 204,
+  "email": "customer.810a6f19af7c@example.com",
+  "full_name": "Ekansh Nagy",
+  "role": "CUSTOMER",
+  "date_of_birth": "1973-12-06",
+  "phone": "8971459013"
+}

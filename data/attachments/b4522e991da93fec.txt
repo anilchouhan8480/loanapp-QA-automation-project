@@ -1,0 +1,37 @@
+POST http://127.0.0.1:49319/api/auth/login
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 74
+Content-Type: application/json
+
+{
+  "email": "customer.ea638f1d74aa@example.com",
+  "password": "***"
+}
+
+--> HTTP 200 (9 ms)
+date: Sun, 06 Dec 2026 16:34:13 GMT
+server: uvicorn
+content-length: 382
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "access_token": "***",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "id": 9,
+    "email": "customer.ea638f1d74aa@example.com",
+    "full_name": "Benjamin Butala",
+    "role": "CUSTOMER",
+    "date_of_birth": "1993-12-06",
+    "phone": "6700532758"
+  }
+}

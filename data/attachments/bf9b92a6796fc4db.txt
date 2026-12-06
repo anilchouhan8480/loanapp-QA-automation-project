@@ -1,0 +1,37 @@
+POST http://127.0.0.1:45205/api/auth/login
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 74
+Content-Type: application/json
+
+{
+  "email": "customer.7caa826101c2@example.com",
+  "password": "***"
+}
+
+--> HTTP 200 (4 ms)
+date: Sun, 06 Dec 2026 16:34:26 GMT
+server: uvicorn
+content-length: 381
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "access_token": "***",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "id": 14,
+    "email": "customer.7caa826101c2@example.com",
+    "full_name": "Warda Karan",
+    "role": "CUSTOMER",
+    "date_of_birth": "1984-12-06",
+    "phone": "6829766411"
+  }
+}

@@ -1,0 +1,10 @@
+SELECT * FROM audit_events WHERE loan_id = :id ORDER BY id
+params: {'id': 170}
+
+6 row(s)
+{'id': 572, 'loan_id': 170, 'actor_id': 170, 'action': 'CREATED', 'from_status': None, 'to_status': 'DRAFT', 'remarks': None, 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 17, 484169)}
+{'id': 573, 'loan_id': 170, 'actor_id': 170, 'action': 'DOCUMENT_UPLOADED', 'from_status': 'DRAFT', 'to_status': 'DRAFT', 'remarks': 'PAN_CARD: pan-card.pdf', 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 17, 491960)}
+{'id': 574, 'loan_id': 170, 'actor_id': 170, 'action': 'SUBMITTED', 'from_status': 'DRAFT', 'to_status': 'SUBMITTED', 'remarks': None, 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 17, 498693)}
+{'id': 579, 'loan_id': 170, 'actor_id': None, 'action': 'CREDIT_CHECKED', 'from_status': 'SUBMITTED', 'to_status': 'UNDER_REVIEW', 'remarks': 'Score 780 (EXCELLENT), bureau report CB-1706257BF7', 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 19, 1857)}
+{'id': 580, 'loan_id': 170, 'actor_id': 1, 'action': 'RECOMMENDED', 'from_status': 'UNDER_REVIEW', 'to_status': 'PENDING_APPROVAL', 'remarks': 'Documents verified.', 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 19, 46614)}
+{'id': 581, 'loan_id': 170, 'actor_id': 2, 'action': 'APPROVED', 'from_status': 'PENDING_APPROVAL', 'to_status': 'APPROVED', 'remarks': 'Approved.', 'created_at': datetime.datetime(2026, 12, 6, 16, 35, 19, 55484)}

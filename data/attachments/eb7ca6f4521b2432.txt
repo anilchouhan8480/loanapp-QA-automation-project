@@ -1,0 +1,35 @@
+POST http://127.0.0.1:60471/api/auth/register
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 153
+Content-Type: application/json
+
+{
+  "email": "customer.6f581c9fafbe@example.com",
+  "password": "***",
+  "full_name": "Om Naidu",
+  "date_of_birth": "1977-12-06",
+  "phone": "8259721428"
+}
+
+--> HTTP 201 (13 ms)
+date: Sun, 06 Dec 2026 16:34:40 GMT
+server: uvicorn
+content-length: 144
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 15,
+  "email": "customer.6f581c9fafbe@example.com",
+  "full_name": "Om Naidu",
+  "role": "CUSTOMER",
+  "date_of_birth": "1977-12-06",
+  "phone": "8259721428"
+}

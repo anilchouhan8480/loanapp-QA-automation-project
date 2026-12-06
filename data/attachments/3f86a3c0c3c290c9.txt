@@ -1,0 +1,59 @@
+POST http://127.0.0.1:49319/api/loans
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 139
+Content-Type: application/json
+
+{
+  "product": "PERSONAL",
+  "amount": 200000,
+  "tenure_months": 24,
+  "monthly_income": 80000,
+  "employment_type": "SALARIED",
+  "pan": "KAYPG0480Q"
+}
+
+--> HTTP 201 (17 ms)
+date: Sun, 06 Dec 2026 16:34:17 GMT
+server: uvicorn
+content-length: 572
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 13,
+  "reference": "LP-2026-000013",
+  "customer_id": 16,
+  "customer_name": "Ucchal Mukherjee",
+  "product": "PERSONAL",
+  "amount": 200000.0,
+  "tenure_months": 24,
+  "annual_rate": 13.5,
+  "emi": 9555.4,
+  "monthly_income": 80000.0,
+  "employment_type": "SALARIED",
+  "pan": "KAYPG0480Q",
+  "status": "DRAFT",
+  "credit_score": null,
+  "credit_band": null,
+  "decision_reasons": [],
+  "decision_remarks": null,
+  "recommended_by": null,
+  "decided_by": null,
+  "created_at": "2026-12-06T16:34:17.281961Z",
+  "updated_at": "2026-12-06T16:34:17.281961Z",
+  "submitted_at": null,
+  "decided_at": null,
+  "documents": [],
+  "allowed_actions": [
+    "submit",
+    "cancel"
+  ]
+}

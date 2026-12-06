@@ -1,0 +1,23 @@
+GET http://127.0.0.1:46559/api/reports/loans.csv?product=VEHICLE&status=APPROVED
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (5 ms)
+date: Sun, 06 Dec 2026 16:35:42 GMT
+server: uvicorn
+content-disposition: attachment; filename="loanpath-applications.csv"
+content-length: 226
+content-type: text/csv; charset=utf-8
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+reference,product,applicant,amount,tenure_months,annual_rate,emi,status,credit_score,submitted_at,decided_at
+LP-2026-000041,VEHICLE,Upkaar Balay,1500000.00,84,9.25,24324.36,APPROVED,780,2026-12-06T16:34:21,2026-12-06T16:34:23

@@ -1,0 +1,5 @@
+SELECT COUNT(*) AS n FROM loans WHERE submitted_at IS NOT NULL AND product = 'VEHICLE' AND status = 'APPROVED'
+params: {}
+
+1 row(s)
+{'n': 1}

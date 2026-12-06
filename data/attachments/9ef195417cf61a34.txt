@@ -1,0 +1,57 @@
+GET http://127.0.0.1:57081/api/loans/108
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (5 ms)
+date: Sun, 06 Dec 2026 16:34:50 GMT
+server: uvicorn
+content-length: 869
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "id": 108,
+  "reference": "LP-2026-000108",
+  "customer_id": 121,
+  "customer_name": "Anusha Contractor",
+  "product": "PERSONAL",
+  "amount": 200000.0,
+  "tenure_months": 24,
+  "annual_rate": 13.5,
+  "emi": 9555.4,
+  "monthly_income": 80000.0,
+  "employment_type": "SALARIED",
+  "pan": "KKMPF0480N",
+  "status": "APPROVED",
+  "credit_score": 780,
+  "credit_band": "EXCELLENT",
+  "decision_reasons": [],
+  "decision_remarks": "Approved.",
+  "recommended_by": "Priya Sharma",
+  "decided_by": "Arjun Mehta",
+  "created_at": "2026-12-06T16:34:49.757669Z",
+  "updated_at": "2026-12-06T16:34:51.329852Z",
+  "submitted_at": "2026-12-06T16:34:49.772463Z",
+  "decided_at": "2026-12-06T16:34:51.329852Z",
+  "documents": [
+    {
+      "id": 79,
+      "doc_type": "PAN_CARD",
+      "filename": "pan-card.pdf",
+      "content_type": "application/pdf",
+      "size_bytes": 77,
+      "sha256": "68d3dbe223d4659eb030429ecc280a437eb6e9b042a59797cbbd9e16f56c1d56",
+      "uploaded_at": "2026-12-06T16:34:49.765939Z"
+    }
+  ],
+  "allowed_actions": []
+}

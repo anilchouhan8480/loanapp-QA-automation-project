@@ -1,0 +1,37 @@
+POST http://127.0.0.1:57081/api/auth/login
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 74
+Content-Type: application/json
+
+{
+  "email": "customer.6c67cf54bff7@example.com",
+  "password": "***"
+}
+
+--> HTTP 200 (6 ms)
+date: Sun, 06 Dec 2026 16:35:23 GMT
+server: uvicorn
+content-length: 381
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "access_token": "***",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "id": 200,
+    "email": "customer.6c67cf54bff7@example.com",
+    "full_name": "Wyatt Raj",
+    "role": "CUSTOMER",
+    "date_of_birth": "1989-12-06",
+    "phone": "8220312659"
+  }
+}

@@ -1,0 +1,77 @@
+GET http://127.0.0.1:57081/api/loans/37/schedule
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+
+
+
+--> HTTP 200 (6 ms)
+date: Sun, 06 Dec 2026 16:34:19 GMT
+server: uvicorn
+content-length: 770
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "loan_id": 37,
+  "reference": "LP-2026-000037",
+  "emi": 1732.9,
+  "total_payment": 10397.42,
+  "total_interest": 397.42,
+  "installments": [
+    {
+      "number": 1,
+      "due_date": "2027-01-06",
+      "payment": 1732.9,
+      "principal": 1620.4,
+      "interest": 112.5,
+      "balance": 8379.6
+    },
+    {
+      "number": 2,
+      "due_date": "2027-02-06",
+      "payment": 1732.9,
+      "principal": 1638.63,
+      "interest": 94.27,
+      "balance": 6740.97
+    },
+    {
+      "number": 3,
+      "due_date": "2027-03-06",
+      "payment": 1732.9,
+      "principal": 1657.06,
+      "interest": 75.84,
+      "balance": 5083.91
+    },
+    {
+      "number": 4,
+      "due_date": "2027-04-06",
+      "payment": 1732.9,
+      "principal": 1675.71,
+      "interest": 57.19,
+      "balance": 3408.2
+    },
+    {
+      "number": 5,
+      "due_date": "2027-05-06",
+      "payment": 1732.9,
+      "principal": 1694.56,
+      "interest": 38.34,
+      "balance": 1713.64
+    },
+    {
+      "number": 6,
+      "due_date": "2027-06-06",
+      "payment": 1732.92,
+      "principal": 1713.64,
+      "interest": 19.28,
+      "balance": 0.0
+    }
+  ]
+}

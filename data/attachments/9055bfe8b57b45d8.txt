@@ -1,0 +1,5 @@
+SELECT content, sha256, size_bytes, content_type FROM documents WHERE id = :id
+params: {'id': 120}
+
+1 row(s)
+{'content': b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xe0\xb6\x9d\x08\x00\x010\x00\xda3\x15\xbf\x80\x00\x00\x00\x00IEND\xaeB`\x82', 'sha256': '4ffb8102f160d2020aa9f3fef482e71f07371c9c8343ea84f62f5c2a97d69293', 'size_bytes': 69, 'content_type': 'image/png'}

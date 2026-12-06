@@ -1,0 +1,6 @@
+{
+    'pan': 'DCUPZ0000O',
+    'score': 300,
+    'band': 'POOR',
+    'reportId': 'CB-09C3F61F02'
+}

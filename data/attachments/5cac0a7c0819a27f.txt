@@ -1,0 +1,28 @@
+SELECT * FROM installments WHERE loan_id = :id ORDER BY number
+params: {'id': 168}
+
+24 row(s)
+{'id': 727, 'loan_id': 168, 'number': 1, 'due_date': datetime.date(2027, 1, 6), 'payment_paise': 1194425, 'principal_paise': 913175, 'interest_paise': 281250, 'balance_paise': 24086825}
+{'id': 728, 'loan_id': 168, 'number': 2, 'due_date': datetime.date(2027, 2, 6), 'payment_paise': 1194425, 'principal_paise': 923448, 'interest_paise': 270977, 'balance_paise': 23163377}
+{'id': 729, 'loan_id': 168, 'number': 3, 'due_date': datetime.date(2027, 3, 6), 'payment_paise': 1194425, 'principal_paise': 933837, 'interest_paise': 260588, 'balance_paise': 22229540}
+{'id': 730, 'loan_id': 168, 'number': 4, 'due_date': datetime.date(2027, 4, 6), 'payment_paise': 1194425, 'principal_paise': 944343, 'interest_paise': 250082, 'balance_paise': 21285197}
+{'id': 731, 'loan_id': 168, 'number': 5, 'due_date': datetime.date(2027, 5, 6), 'payment_paise': 1194425, 'principal_paise': 954967, 'interest_paise': 239458, 'balance_paise': 20330230}
+{'id': 732, 'loan_id': 168, 'number': 6, 'due_date': datetime.date(2027, 6, 6), 'payment_paise': 1194425, 'principal_paise': 965710, 'interest_paise': 228715, 'balance_paise': 19364520}
+{'id': 733, 'loan_id': 168, 'number': 7, 'due_date': datetime.date(2027, 7, 6), 'payment_paise': 1194425, 'principal_paise': 976574, 'interest_paise': 217851, 'balance_paise': 18387946}
+{'id': 734, 'loan_id': 168, 'number': 8, 'due_date': datetime.date(2027, 8, 6), 'payment_paise': 1194425, 'principal_paise': 987561, 'interest_paise': 206864, 'balance_paise': 17400385}
+{'id': 735, 'loan_id': 168, 'number': 9, 'due_date': datetime.date(2027, 9, 6), 'payment_paise': 1194425, 'principal_paise': 998671, 'interest_paise': 195754, 'balance_paise': 16401714}
+{'id': 736, 'loan_id': 168, 'number': 10, 'due_date': datetime.date(2027, 10, 6), 'payment_paise': 1194425, 'principal_paise': 1009906, 'interest_paise': 184519, 'balance_paise': 15391808}
+{'id': 737, 'loan_id': 168, 'number': 11, 'due_date': datetime.date(2027, 11, 6), 'payment_paise': 1194425, 'principal_paise': 1021267, 'interest_paise': 173158, 'balance_paise': 14370541}
+{'id': 738, 'loan_id': 168, 'number': 12, 'due_date': datetime.date(2027, 12, 6), 'payment_paise': 1194425, 'principal_paise': 1032756, 'interest_paise': 161669, 'balance_paise': 13337785}
+{'id': 739, 'loan_id': 168, 'number': 13, 'due_date': datetime.date(2028, 1, 6), 'payment_paise': 1194425, 'principal_paise': 1044375, 'interest_paise': 150050, 'balance_paise': 12293410}
+{'id': 740, 'loan_id': 168, 'number': 14, 'due_date': datetime.date(2028, 2, 6), 'payment_paise': 1194425, 'principal_paise': 1056124, 'interest_paise': 138301, 'balance_paise': 11237286}
+{'id': 741, 'loan_id': 168, 'number': 15, 'due_date': datetime.date(2028, 3, 6), 'payment_paise': 1194425, 'principal_paise': 1068006, 'interest_paise': 126419, 'balance_paise': 10169280}
+{'id': 742, 'loan_id': 168, 'number': 16, 'due_date': datetime.date(2028, 4, 6), 'payment_paise': 1194425, 'principal_paise': 1080021, 'interest_paise': 114404, 'balance_paise': 9089259}
+{'id': 743, 'loan_id': 168, 'number': 17, 'due_date': datetime.date(2028, 5, 6), 'payment_paise': 1194425, 'principal_paise': 1092171, 'interest_paise': 102254, 'balance_paise': 7997088}
+{'id': 744, 'loan_id': 168, 'number': 18, 'due_date': datetime.date(2028, 6, 6), 'payment_paise': 1194425, 'principal_paise': 1104458, 'interest_paise': 89967, 'balance_paise': 6892630}
+{'id': 745, 'loan_id': 168, 'number': 19, 'due_date': datetime.date(2028, 7, 6), 'payment_paise': 1194425, 'principal_paise': 1116883, 'interest_paise': 77542, 'balance_paise': 5775747}
+{'id': 746, 'loan_id': 168, 'number': 20, 'due_date': datetime.date(2028, 8, 6), 'payment_paise': 1194425, 'principal_paise': 1129448, 'interest_paise': 64977, 'balance_paise': 4646299}
+{'id': 747, 'loan_id': 168, 'number': 21, 'due_date': datetime.date(2028, 9, 6), 'payment_paise': 1194425, 'principal_paise': 1142154, 'interest_paise': 52271, 'balance_paise': 3504145}
+{'id': 748, 'loan_id': 168, 'number': 22, 'due_date': datetime.date(2028, 10, 6), 'payment_paise': 1194425, 'principal_paise': 1155003, 'interest_paise': 39422, 'balance_paise': 2349142}
+{'id': 749, 'loan_id': 168, 'number': 23, 'due_date': datetime.date(2028, 11, 6), 'payment_paise': 1194425, 'principal_paise': 1167997, 'interest_paise': 26428, 'balance_paise': 1181145}
+{'id': 750, 'loan_id': 168, 'number': 24, 'due_date': datetime.date(2028, 12, 6), 'payment_paise': 1194433, 'principal_paise': 1181145, 'interest_paise': 13288, 'balance_paise': 0}

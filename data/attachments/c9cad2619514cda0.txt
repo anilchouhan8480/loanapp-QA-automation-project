@@ -1,0 +1,41 @@
+POST http://127.0.0.1:57081/api/loans
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: ***
+Content-Length: 143
+Content-Type: application/json
+
+{
+  "product": "PERSONAL",
+  "amount": 200000,
+  "tenure_months": 24,
+  "monthly_income": 80000,
+  "employment_type": "SALARIED",
+  "pan": "\ud800ABCPE123"
+}
+
+--> HTTP 422 (3 ms)
+date: Sun, 06 Dec 2026 16:35:22 GMT
+server: uvicorn
+content-length: 190
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: same-origin
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+cache-control: no-store
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The request is not valid",
+    "fields": [
+      {
+        "field": "pan",
+        "message": "Input should be a valid string, unable to parse raw data as a unicode string"
+      }
+    ]
+  }
+}
